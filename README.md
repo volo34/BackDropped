@@ -5,10 +5,10 @@
 <p align="center"><b>Local, offline background removal for Windows</b></p>
 
 > [!NOTE]
-> **A personal project, vibe coded.** I built it for myself, to fill a need I had, with a lot of
-> help from an AI coding assistant ([Claude Code](https://claude.com/claude-code)). It works well
-> on my machines, but take it lightly: expect a few rough edges, and have a look at the code before
-> trusting it with anything important.
+> BackDropped started as a tool for my own use, to fill a need I had. It's vibe coded: built with
+> the help of an AI coding assistant ([Claude Code](https://claude.com/claude-code)). I tried to make
+> it as clean and reliable as I could, but I can't guarantee its polish. Expect some rough edges,
+> make sure you know what you're installing, and don't take it too seriously.
 
 The interface is in English and Italian: it follows the language of Windows.
 
