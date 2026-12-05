@@ -220,7 +220,9 @@ public sealed class EngineTaskTests : IDisposable
         var c = Controller();
         var events = new ConcurrentQueue<EngineEvent>();
         var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var t = c.RunEngineTask("scarica", Command("slow", "scarica", "ben2"), ev =>
+        // "hold": dopo il primo passo il download aspetta il cancel, cosi' l'esito non dipende da quanto
+        // il runner tarda a consegnare l'evento al test (su una macchina carica puo' arrivare a download finito).
+        var t = c.RunEngineTask("scarica", Command("hold", "scarica", "ben2"), ev =>
         {
             events.Enqueue(ev);
             if (ev is DownloadProgressEvent) started.TrySetResult();

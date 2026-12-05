@@ -2,11 +2,12 @@
 (removebg/__main__.py), ma senza modello e solo con la libreria standard.
 
 Uso: fake_engine.py <scenario> --preset P --files-from F
-Scenari: ok, slow (0,5 s per stadio), fatal, crash, garbage.
+Scenari: ok, slow (0,5 s per stadio), hold (il primo file resta in lavorazione finche' non arriva un
+comando, skip o cancel), fatal, crash, garbage.
 
 Gestione dei modelli (Fase 2e): fake_engine.py <scenario> modelli|scarica <k>|rimuovi <k> [--catalogo P]
 Scenari: ok (modelli: hr e matting scaricati, lite e ben2 no; scarica in 4 passi da 0,1 s),
-slow (scarica in 40 passi da 0,1 s), fatal, crash, old (motore senza i comandi: argparse, uscita 2).
+slow (scarica in 40 passi da 0,1 s), hold (dopo il primo passo aspetta cancel), fatal, crash, old (motore senza i comandi: argparse, uscita 2).
 """
 import json
 import os
@@ -34,6 +35,14 @@ def read_commands():
         elif line.startswith("skip "):
             skipped.add(int(line[5:]))
     cancel_all = True
+
+
+def wait_for_command(limit_s=120):
+    # Per "hold": niente finestre a tempo nei test, il motore aspetta il comando. Il limite evita solo
+    # un processo appeso per sempre se il test fallisce prima di mandarlo.
+    end = time.time() + limit_s
+    while not cancel_all and not skipped and time.time() < end:
+        time.sleep(0.02)
 
 
 def manage(scenario, command, rest):
@@ -69,6 +78,8 @@ def manage(scenario, command, rest):
             emit(event="download_cancelled", key=key)
             return 1
         emit(event="download_progress", key=key, done_bytes=total * i // steps, total_bytes=total)
+        if scenario == "hold" and i == 1:
+            wait_for_command()
     emit(event="download_done", key=key, size_bytes=total, already_present=scenario == "present")
     return 0
 
@@ -107,6 +118,8 @@ def main():
         emit(event="file_start", index=i, path=path)
         if scenario == "crash":
             return 3
+        if scenario == "hold" and i == 0:
+            wait_for_command()
         if scenario == "garbage" and i == 0:
             print('{"event":"progr', flush=True)
         stopped = False

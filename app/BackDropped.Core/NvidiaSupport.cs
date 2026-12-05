@@ -455,6 +455,7 @@ public sealed class NvidiaRuntime(string runtimeDirectory, string? pipTempRoot =
     internal static void DeleteDirectory(string path)
     {
         if (!Directory.Exists(path)) return;
+        RemoveLinks(new DirectoryInfo(path));
         try
         {
             Directory.Delete(path, recursive: true);
@@ -465,6 +466,20 @@ public sealed class NvidiaRuntime(string runtimeDirectory, string? pipTempRoot =
             foreach (var f in new DirectoryInfo(path).EnumerateFiles("*", OwnFiles))
                 f.Attributes = FileAttributes.Normal;
             Directory.Delete(path, recursive: true);
+        }
+    }
+
+    // Directory.Delete ricorsivo davanti a una giunzione chiama DeleteVolumeMountPoint e fallisce (bug di .NET,
+    // dotnet/runtime#124830): senza privilegi con accesso negato, che il ripiego qui sopra recupera; da
+    // amministratore (il runner della CI, un utente con UAC spento) con una IOException che lasciava la
+    // cartella al suo posto. I collegamenti si tolgono prima, come collegamenti: mai seguiti.
+    private static void RemoveLinks(DirectoryInfo dir)
+    {
+        if (dir.Attributes.HasFlag(FileAttributes.ReparsePoint)) return;
+        foreach (var sub in dir.EnumerateDirectories())
+        {
+            if (sub.Attributes.HasFlag(FileAttributes.ReparsePoint)) sub.Delete();   // RemoveDirectory: solo il collegamento
+            else RemoveLinks(sub);
         }
     }
 }

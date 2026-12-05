@@ -116,10 +116,13 @@ public sealed class QueueControllerTests : IDisposable
     [Fact]
     public async Task EnqueueWhileRunning_SupersedesWaitingInRunningBatch_SendsSkip()
     {
-        var h = new Harness(this, ["slow"]);
+        // "hold": il motore tiene a.jpg in lavorazione finche' non riceve un comando (qui lo skip), cosi' b e'
+        // ancora in attesa quando arriva la seconda richiesta, anche se l'evento arriva tardi al test.
+        var h = new Harness(this, ["hold", "ok"]);
         h.Controller.Enqueue(new LaunchRequest("normale", ["a.jpg", "b.jpg", "c.jpg"]));
         await Wait(h.FirstFileStarted.Task, "il primo file non e' partito");
         var b = h.Queue.Jobs.Single(j => j.InputPath == "b.jpg");
+        Assert.Equal(JobStatus.Waiting, b.Status);
 
         // Stesso file con un altro preset: il job b, ancora in attesa nel lotto in corso, viene superato.
         h.Controller.Enqueue(new LaunchRequest("alta", ["b.jpg"]));
