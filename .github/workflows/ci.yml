@@ -1,0 +1,114 @@
+# Controlli a ogni push su main e a ogni pull request; release.yml lo richiama prima di
+# costruire il Setup. Stessi comandi che si lanciano in locale (vedi build\ e docs\FASE-5-INSTALLER.md).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: App, estensione del menu e test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+
+      # Il motore finto dei test del Core e' uno script Python (solo libreria standard).
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Build dell'app (Release x64, con l'estensione del menu)
+        run: dotnet build app/BackDropped/BackDropped.csproj -c Release -p:Platform=x64
+
+      # installer\identita.iss = AppIdentity, .csproj ed exe costruito (nome e ProductName).
+      - name: Identita' del pacchetto uguale a quella dell'app
+        shell: powershell
+        run: .\build\controlla-identita.ps1 -RichiediAppIdentity -CartellaApp app\BackDropped\bin\x64\Release
+
+      - name: Test del Core
+        shell: pwsh
+        run: |
+          $env:REMOVEBG_TEST_PYTHON = (Get-Command python).Source
+          dotnet test app/BackDropped.Core.Tests/BackDropped.Core.Tests.csproj -c Release
+
+      - name: Harness COM dell'estensione del menu
+        run: dotnet test app/BackDropped.ShellExtension.Tests/BackDropped.ShellExtension.Tests.csproj -c Release
+
+  setup:
+    name: Script del Setup (Inno Setup, pacchetto finto)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Versione e sha256 fissati in build\inno-setup.json; scrive ISCC_PATH in GITHUB_ENV.
+      - name: Inno Setup
+        shell: powershell
+        run: .\build\installa-inno-setup.ps1
+
+      # Compila installer\BackDropped.iss su un pacchetto di pochi file finti: errori di sintassi
+      # del .iss e del codice Pascal si vedono qui, senza runtime ne' publish (minuti risparmiati).
+      # Il Setup che ne esce non si usa.
+      - name: Compilazione di BackDropped.iss
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $finto = Join-Path $env:RUNNER_TEMP "pacchetto-finto"
+          foreach ($f in @("app\BackDropped.exe", "engine\removebg\__main__.py", "runtime\python\python.exe", "runtime\gpu-requirements.lock")) {
+            $p = Join-Path $finto $f
+            New-Item -ItemType Directory -Force -Path (Split-Path $p) | Out-Null
+            Set-Content -Path $p -Value "finto" -Encoding ascii
+          }
+          # I prerequisiti Microsoft (Fase 5b) arrivano dai .json come per il Setup vero; si compila
+          # anche il Setup di prova dei prerequisiti, che ha codice in piu' (#ifdef ProvaPrerequisiti).
+          $pre = @(& .\build\argomenti-prerequisiti.ps1)
+          foreach ($extra in @(@(), @("/DProvaPrerequisiti=1"))) {
+            & $env:ISCC_PATH /Q /DVersione=0.0.0 "/DPacchetto=$finto" @pre @extra "/O$env:RUNNER_TEMP\setup-finto" installer\BackDropped.iss
+            if ($LASTEXITCODE -ne 0) { throw "ISCC non riuscito (exit $LASTEXITCODE)" }
+          }
+
+  motore:
+    name: Lock, runtime e test del motore
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Solo per genera_lock.py: il runtime usa il suo Python embeddable.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: I lock corrispondono ai requisiti (genera_lock.py --controlla)
+        run: python -I build/genera_lock.py --controlla
+
+      # Ruote e Python embeddable gia' scaricati: gli hash li ricontrolla comunque lo script.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            build/out/cache-pip
+            build/out/scaricati
+          key: runtime-${{ hashFiles('build/cpu-requirements.lock', 'build/python-embed.json', 'build/vc-redist.json') }}
+
+      # Senza DLL VC++ nel pacchetto (Fase 5b): la verifica del motore usa il Visual C++
+      # Redistributable del runner (le immagini windows-latest lo hanno; se manca lo script si ferma).
+      - name: Runtime (Python embeddable, librerie CPU con hash)
+        shell: powershell
+        run: .\build\prepara-runtime.ps1
+
+      # Col Python del runtime, come lo usera' l'app installata (._pth, niente site).
+      - name: test_refine.py
+        run: .\build\out\pacchetto\runtime\python\python.exe bakeoff\test_refine.py
+
+      # Messaggi, catalogo e comandi dei modelli contro un finto Hub: niente pesi ne' foto.
+      - name: Test del motore senza modelli (ci_test_motore.py)
+        run: .\build\out\pacchetto\runtime\python\python.exe build\ci_test_motore.py

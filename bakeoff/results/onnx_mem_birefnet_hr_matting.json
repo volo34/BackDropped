@@ -1,0 +1,43 @@
+{
+ "date": "2026-11-30 13:55",
+ "records": [
+  {
+   "config": "arena=0,pattern=1,opt=all",
+   "model": "birefnet_hr_matting",
+   "session_s": 14.22,
+   "inference_s": 52.43,
+   "private_before_gb": 0.72,
+   "private_after_session_gb": 2.06,
+   "private_peak_gb": 15.86,
+   "alpha_max_abs_diff": 4.400374812352226e-05,
+   "alpha_mean_abs_diff_soft": 5.439532004870912e-07
+  },
+  {
+   "config": "arena=1,pattern=0,opt=all",
+   "model": "birefnet_hr_matting",
+   "error": "exit 3: INTERROTTO: RAM libera 2.0 GB, sotto la soglia di 3.0 GB. Misura abbandonata per non mettere in crisi il sistema."
+  },
+  {
+   "config": "arena=0,pattern=0,opt=all",
+   "model": "birefnet_hr_matting",
+   "session_s": 14.63,
+   "inference_s": 53.95,
+   "private_before_gb": 0.72,
+   "private_after_session_gb": 2.06,
+   "private_peak_gb": 15.86,
+   "alpha_max_abs_diff": 4.400374812352226e-05,
+   "alpha_mean_abs_diff_soft": 5.439532004870912e-07
+  },
+  {
+   "config": "arena=0,pattern=0,opt=basic",
+   "model": "birefnet_hr_matting",
+   "session_s": 9.71,
+   "inference_s": 58.67,
+   "private_before_gb": 0.72,
+   "private_after_session_gb": 2.06,
+   "private_peak_gb": 16.34,
+   "alpha_max_abs_diff": 4.406642045362563e-05,
+   "alpha_mean_abs_diff_soft": 4.7103421847999706e-07
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-30 14:11",
+  "records": [
+    {
+      "preset": "normale",
+      "model": "birefnet_hr_matting",
+      "device": "cpu",
+      "backend": "torch",
+      "backend_reason": "forzato da --backend",
+      "peak_private_gb": 0.0,
+      "hf_offline": false,
+      "n_files": 3,
+      "exit_code": 0,
+      "failed": [],
+      "wall_s": 417.8881829000002,
+      "startup_s": 40.58382749999964,
+      "model_load_s": 38.465,
+      "shutdown_s": 0.7174312000006466,
+      "files": [
+        {
+          "name": "ppm_00_13179159164_1a4ae8d085_o.png",
+          "seconds": 126.713,
+          "stages": {
+            "load": 0.483,
+            "inference": 120.923,
+            "refine": 0.24,
+            "foreground": 3.872,
+            "save": 1.18
+          }
+        },
+        {
+          "name": "ppm_01_16033420983_bf2714ea70_o.png",
+          "seconds": 124.879,
+          "stages": {
+            "load": 0.143,
+            "inference": 120.833,
+            "refine": 2.14,
+            "foreground": 1.223,
+            "save": 0.535
+          }
+        },
+        {
+          "name": "ppm_02_18426592324_902aace2eb_o.png",
+          "seconds": 124.624,
+          "stages": {
+            "load": 0.162,
+            "inference": 121.535,
+            "refine": 1.225,
+            "foreground": 1.297,
+            "save": 0.399
+          }
+        }
+      ],
+      "rep": 0
+    }
+  ]
+}

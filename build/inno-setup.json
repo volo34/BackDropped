@@ -1,0 +1,6 @@
+{
+  "commento": "Inno Setup per costruire il Setup (Fase 5), versione fissata: build\\installa-inno-setup.ps1 lo scarica da questo URL e lo installa solo se lo sha256 coincide (stesso valore del manifesto winget JRSoftware.InnoSetup 6.7.3; il file e' firmato da Pyrsys B.V.). Serve almeno la 6.6 (WizardStyle modern dynamic). Per aggiornare: nuova versione, URL e sha256 insieme, poi ricostruire e riprovare il Setup.",
+  "versione": "6.7.3",
+  "url": "https://github.com/jrsoftware/issrc/releases/download/is-6_7_3/innosetup-6.7.3.exe",
+  "sha256": "9c73c3bae7ed48d44112a0f48e66742c00090bdb5bef71d9d3c056c66e97b732"
+}

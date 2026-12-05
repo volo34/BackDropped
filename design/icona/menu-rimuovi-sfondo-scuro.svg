@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 16 16">
+  <!-- Icona "Rimuovi sfondo" del menu del tasto destro: stessa geometria di MenuIcons.RemoveBackground (griglia 16x16). Colore: accento predefinito di Windows (#0078D4); nel menu vero e' l'accento corrente dell'utente. Linee per tema scuro. -->
+  <defs>
+    <clipPath id="interno"><rect x="2" y="2" width="12" height="12" rx="2" ry="2"/></clipPath>
+  </defs>
+  <g clip-path="url(#interno)">
+    <g fill="#FFFFFF" fill-opacity="0.47" shape-rendering="crispEdges">
+      <rect x="10" y="2" width="2" height="2"/>
+      <rect x="8" y="4" width="2" height="2"/>
+      <rect x="12" y="4" width="2" height="2"/>
+    </g>
+    <polyline points="0.5,13.5 7.5,6.5 14.5,13.5" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"/>
+    <ellipse cx="4" cy="16.5" rx="12" ry="7" fill="#0078D4"/>
+  </g>
+  <rect x="1.5" y="1.5" width="13" height="13" rx="2.5" ry="2.5" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"/>
+</svg>

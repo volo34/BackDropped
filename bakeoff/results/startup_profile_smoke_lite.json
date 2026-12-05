@@ -1,0 +1,160 @@
+{
+  "date": "2026-10-09 16:45",
+  "python_bare_s": [
+    0.08630769999581389,
+    0.0822817999869585,
+    0.07987809999031015
+  ],
+  "importtime_top": [
+    [
+      "torch",
+      6.671664
+    ],
+    [
+      "pymatting",
+      5.946234
+    ],
+    [
+      "transformers.models.auto.auto_factory",
+      5.896257
+    ],
+    [
+      "transformers",
+      1.602276
+    ],
+    [
+      "cv2",
+      0.343181
+    ],
+    [
+      "transformers.configuration_utils",
+      0.22615
+    ],
+    [
+      "transformers.models.auto.auto_mappings",
+      0.005321
+    ],
+    [
+      "site",
+      0.004869
+    ],
+    [
+      "encodings",
+      0.002406
+    ],
+    [
+      "_frozen_importlib_external",
+      0.00068
+    ],
+    [
+      "zipimport",
+      0.000578
+    ],
+    [
+      "encodings.utf_8",
+      0.000426
+    ],
+    [
+      "encodings.cp1252",
+      0.000426
+    ],
+    [
+      "io",
+      0.000281
+    ],
+    [
+      "tabulate",
+      0.000196
+    ],
+    [
+      "winreg",
+      9.7e-05
+    ],
+    [
+      "_signal",
+      4.5e-05
+    ]
+  ],
+  "records": [
+    {
+      "model": "birefnet_lite",
+      "device": "cpu",
+      "half": false,
+      "device_reason": "CUDA non richiesta o non disponibile",
+      "hf_hub_offline": "",
+      "inference": true,
+      "times_s": {
+        "import_base": 0.15187880001030862,
+        "import_torch": 1.4615147000004072,
+        "import_transformers": 3.1927605000091717,
+        "config": 1.7628969000070356,
+        "model": 23.678536299994448,
+        "to_device": 0.009271699993405491,
+        "infer_1": 17.421861100010574,
+        "infer_2": 15.216270000004442,
+        "unload": 0.14754869998432696,
+        "reload": 0.8141055000014603,
+        "pymatting": 0.9200580000178888
+      },
+      "rss_gb": {
+        "import_base": 0.040645599365234375,
+        "python_bare": 0.040645599365234375,
+        "import_torch": 0.19816970825195312,
+        "import_transformers": 0.2974433898925781,
+        "config": 0.3010139465332031,
+        "model": 0.4141426086425781,
+        "to_device": 0.41419219970703125,
+        "with_model": 0.41419219970703125,
+        "infer_1": 1.3168525695800781,
+        "infer_2": 1.2865982055664062,
+        "unload": 1.1212234497070312,
+        "empty_process": 1.1212234497070312,
+        "reload": 1.1235618591308594,
+        "pymatting": 1.1870536804199219
+      },
+      "in_process_total_s": 64.8163751999964,
+      "process_wall_s": 65.78525839999202,
+      "rep": 0
+    },
+    {
+      "model": "birefnet_lite",
+      "device": "cpu",
+      "half": false,
+      "device_reason": "CUDA non richiesta o non disponibile",
+      "hf_hub_offline": "1",
+      "inference": true,
+      "times_s": {
+        "import_base": 0.23442649998469278,
+        "import_torch": 1.509913600020809,
+        "import_transformers": 3.309704600018449,
+        "config": 0.0358016999962274,
+        "model": 2.803612699994119,
+        "to_device": 0.009428599994862452,
+        "infer_1": 16.938981999992393,
+        "infer_2": 15.0120820000011,
+        "unload": 0.14349899999797344,
+        "reload": 0.30123989999992773,
+        "pymatting": 0.9428071999864187
+      },
+      "rss_gb": {
+        "import_base": 0.040767669677734375,
+        "python_bare": 0.040767669677734375,
+        "import_torch": 0.19829940795898438,
+        "import_transformers": 0.29729461669921875,
+        "config": 0.2973747253417969,
+        "model": 0.3954925537109375,
+        "to_device": 0.3955421447753906,
+        "with_model": 0.3955421447753906,
+        "infer_1": 1.2997779846191406,
+        "infer_2": 1.26220703125,
+        "unload": 1.096832275390625,
+        "empty_process": 1.096832275390625,
+        "reload": 1.0987586975097656,
+        "pymatting": 1.1619110107421875
+      },
+      "in_process_total_s": 41.274671100021806,
+      "process_wall_s": 42.35806220001541,
+      "rep": 0
+    }
+  ]
+}

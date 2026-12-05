@@ -1,0 +1,15 @@
+{
+  "commento": "Windows App Runtime x64: prerequisito dell'app framework-dependent (Fase 5b), non ridistribuito. versione_minima = versione dei pacchetti MSIX del runtime che corrisponde al pacchetto NuGet Microsoft.WindowsAppSDK del .csproj (Microsoft.WindowsAppSDK.Runtime.Version in WindowsAppSDK-VersionInfo.cs: 2.7.0.0); versione_minima_singleton = VersionSingleton dello stesso file (il Singleton ha una famiglia sola per tutte le versioni e numeri suoi). Le famiglie in pacchetti sono quelle di WindowsAppSDK-VersionInfo.json (Runtime.Packages): costruisci-setup.ps1 le confronta col pacchetto NuGet usato dalla build e si ferma se sono diverse. Il Setup cerca per l'utente corrente, con GetPackagesByPackageFamily, i pacchetti x64 con versione >= minima: framework, Main e, prima di Windows 11 24H2 (Windows 10 compreso: li' il bootstrapper usa il DDLM, Fase 5c), il DDLM x64; il Singleton solo per completezza (se manca si rilancia l'installer, ma l'app non lo usa). Se manca qualcosa scarica WindowsAppRuntimeInstall-x64.exe dall'URL con versione qui sotto (e' dove porta https://aka.ms/windowsappsdk/2.7/2.7.0/windowsappruntimeinstall-x64.exe della pagina dei download di Microsoft, 2026-12-02), lo verifica con lo sha256, lo esegue con --quiet, per utente, senza amministratore, e ricontrolla i pacchetti. Lo stesso URL con lo sha256 lo usa l'app per ripararsi da sola se all'avvio il runtime manca (il .json e' incorporato nella DLL del Core, RuntimeInstallerInfo; un test lo confronta con questo file). costruisci-setup.ps1 riscarica il file (in build\\out\\scaricati), ricontrolla sha256 e firma Microsoft e passa tutto al Setup. Per aggiornare il pacchetto NuGet: nuova versione del runtime, URL, sha256, dimensione_mb, versioni minime e famiglie insieme (il DDLM ha la versione nel nome della famiglia).",
+  "versione": "2.7.0",
+  "versione_minima": "2.7.0.0",
+  "versione_minima_singleton": "8002.7.0.0",
+  "url": "https://download.microsoft.com/download/b79f2091-5e42-4955-91b2-44d1b3f2f845/WindowsAppRuntimeInstall-x64.exe",
+  "sha256": "ed1ac8aa9497473389a288017c7fc352c382ba8df6c08f36ddb5815bff283b2a",
+  "dimensione_mb": 120,
+  "pacchetti": {
+    "framework": "Microsoft.WindowsAppRuntime.2_8wekyb3d8bbwe",
+    "main": "MicrosoftCorporationII.WinAppRuntime.Main.2_8wekyb3d8bbwe",
+    "singleton": "MicrosoftCorporationII.WinAppRuntime.Singleton_8wekyb3d8bbwe",
+    "ddlm_x64": "Microsoft.WinAppRuntime.DDLM.2.7.0.0-x6_8wekyb3d8bbwe"
+  }
+}

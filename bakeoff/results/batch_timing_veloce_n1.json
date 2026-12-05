@@ -1,0 +1,86 @@
+{
+  "date": "2026-10-09 17:40",
+  "records": [
+    {
+      "preset": "veloce",
+      "model": "birefnet_lite",
+      "device": "cpu",
+      "hf_offline": true,
+      "n_files": 1,
+      "exit_code": 0,
+      "failed": [],
+      "wall_s": 35.81629360001534,
+      "startup_s": 7.417847600008827,
+      "model_load_s": 5.571,
+      "shutdown_s": 0.8005432999925688,
+      "files": [
+        {
+          "name": "ppm_00_13179159164_1a4ae8d085_o.png",
+          "seconds": 27.461,
+          "stages": {
+            "load": 0.457,
+            "inference": 16.287,
+            "refine": 0.438,
+            "foreground": 4.066,
+            "save": 6.198
+          }
+        }
+      ],
+      "rep": 0
+    },
+    {
+      "preset": "veloce",
+      "model": "birefnet_lite",
+      "device": "cpu",
+      "hf_offline": true,
+      "n_files": 1,
+      "exit_code": 0,
+      "failed": [],
+      "wall_s": 35.35772739999811,
+      "startup_s": 7.597388299996965,
+      "model_load_s": 5.579,
+      "shutdown_s": 0.7743141999817453,
+      "files": [
+        {
+          "name": "ppm_00_13179159164_1a4ae8d085_o.png",
+          "seconds": 26.846,
+          "stages": {
+            "load": 0.457,
+            "inference": 15.22,
+            "refine": 0.485,
+            "foreground": 4.261,
+            "save": 6.409
+          }
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "preset": "veloce",
+      "model": "birefnet_lite",
+      "device": "cpu",
+      "hf_offline": true,
+      "n_files": 1,
+      "exit_code": 0,
+      "failed": [],
+      "wall_s": 35.152804300014395,
+      "startup_s": 7.380290400004014,
+      "model_load_s": 5.634,
+      "shutdown_s": 0.8030002000159584,
+      "files": [
+        {
+          "name": "ppm_00_13179159164_1a4ae8d085_o.png",
+          "seconds": 26.829,
+          "stages": {
+            "load": 0.466,
+            "inference": 15.267,
+            "refine": 0.485,
+            "foreground": 4.141,
+            "save": 6.456
+          }
+        }
+      ],
+      "rep": 2
+    }
+  ]
+}

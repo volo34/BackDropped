@@ -1,0 +1,180 @@
+{
+  "rows": [
+    {
+      "image": "px_capelli_afro_18372354",
+      "band_px": 4,
+      "n_unknown": 1522589,
+      "total_window_px": 22817216,
+      "cf_s": 36.79547949999687,
+      "s_per_munknown": 24.166389945019223,
+      "sigma_mean": 0.041073497384786606,
+      "sigma_median": 0.03146921098232269,
+      "eps_ratio": 0.007025533482771779
+    },
+    {
+      "image": "px_capelli_controluce_11417275",
+      "band_px": 4,
+      "n_unknown": 3062281,
+      "total_window_px": 23591360,
+      "cf_s": 213.534461800009,
+      "s_per_munknown": 69.73052499101455,
+      "sigma_mean": 0.014115748926997185,
+      "sigma_median": 0.010419209487736225,
+      "eps_ratio": 0.01324013047790193
+    },
+    {
+      "image": "px_capelli_ricci_7389020",
+      "band_px": 4,
+      "n_unknown": 1933193,
+      "total_window_px": 20631904,
+      "cf_s": 44.54860470001586,
+      "s_per_munknown": 23.044054421889516,
+      "sigma_mean": 0.06402124464511871,
+      "sigma_median": 0.05636468157172203,
+      "eps_ratio": 1.86220413585193e-05
+    },
+    {
+      "image": "px_mosso_capelli_18310972",
+      "band_px": 4,
+      "n_unknown": 530798,
+      "total_window_px": 5627952,
+      "cf_s": 8.862307700008387,
+      "s_per_munknown": 16.696196481539847,
+      "sigma_mean": 0.021241813898086548,
+      "sigma_median": 0.0159851536154747,
+      "eps_ratio": 0.0
+    },
+    {
+      "image": "px_mosso_studio_32836165",
+      "band_px": 4,
+      "n_unknown": 639285,
+      "total_window_px": 10980736,
+      "cf_s": 10.586879700014833,
+      "s_per_munknown": 16.56050071566646,
+      "sigma_mean": 0.028835702687501907,
+      "sigma_median": 0.019892092794179916,
+      "eps_ratio": 0.005111961018950859
+    },
+    {
+      "image": "px_multi_abbraccio_29265244",
+      "band_px": 4,
+      "n_unknown": 392387,
+      "total_window_px": 9982230,
+      "cf_s": 8.200847899977816,
+      "s_per_munknown": 20.899897040365293,
+      "sigma_mean": 0.016281377524137497,
+      "sigma_median": 0.008011198602616787,
+      "eps_ratio": 0.014478053554271675
+    },
+    {
+      "image": "px_multi_amici_8570885",
+      "band_px": 4,
+      "n_unknown": 533611,
+      "total_window_px": 13029856,
+      "cf_s": 10.244143899995834,
+      "s_per_munknown": 19.197774970897967,
+      "sigma_mean": 0.015092763118445873,
+      "sigma_median": 0.009782728739082813,
+      "eps_ratio": 0.0044845402362395075
+    },
+    {
+      "image": "px_multi_donne_5542884",
+      "band_px": 4,
+      "n_unknown": 435886,
+      "total_window_px": 6854896,
+      "cf_s": 10.708030700014206,
+      "s_per_munknown": 24.56612669370938,
+      "sigma_mean": 0.013765490613877773,
+      "sigma_median": 0.009618924930691719,
+      "eps_ratio": 0.00786444162005662
+    },
+    {
+      "image": "px_pelo_fluffy_33934951",
+      "band_px": 4,
+      "n_unknown": 547472,
+      "total_window_px": 6919808,
+      "cf_s": 11.67291860000114,
+      "s_per_munknown": 21.321489683492747,
+      "sigma_mean": 0.007612718269228935,
+      "sigma_median": 0.005477846600115299,
+      "eps_ratio": 0.014334979688458952
+    },
+    {
+      "image": "px_pelo_retriever_4725932",
+      "band_px": 4,
+      "n_unknown": 124842,
+      "total_window_px": 769342,
+      "cf_s": 1.1622687999915797,
+      "s_per_munknown": 9.30991813645712,
+      "sigma_mean": 0.06025395914912224,
+      "sigma_median": 0.047181710600852966,
+      "eps_ratio": 0.0003604556158984957
+    },
+    {
+      "image": "px_rete_bokeh_116021",
+      "band_px": 4,
+      "n_unknown": 2624670,
+      "total_window_px": 14564704,
+      "cf_s": 16.525766800012207,
+      "s_per_munknown": 6.296321747119526,
+      "sigma_mean": 0.007763818372040987,
+      "sigma_median": 0.004118563141673803,
+      "eps_ratio": 0.14150236029672303
+    },
+    {
+      "image": "px_rete_dettaglio_683402",
+      "band_px": 4,
+      "n_unknown": 1505956,
+      "total_window_px": 15888768,
+      "cf_s": 17.26223970000865,
+      "s_per_munknown": 11.46264545578267,
+      "sigma_mean": 0.044940285384655,
+      "sigma_median": 0.030783994123339653,
+      "eps_ratio": 0.0
+    },
+    {
+      "image": "px_rete_recinto_8236222",
+      "band_px": 4,
+      "n_unknown": 863915,
+      "total_window_px": 14068480,
+      "cf_s": 12.012380800006213,
+      "s_per_munknown": 13.904586446590478,
+      "sigma_mean": 0.02499023638665676,
+      "sigma_median": 0.012758147902786732,
+      "eps_ratio": 0.012151658438619541
+    },
+    {
+      "image": "px_tulle_closeup_8935893",
+      "band_px": 4,
+      "n_unknown": 5967939,
+      "total_window_px": 16756544,
+      "cf_s": 93.09794350000448,
+      "s_per_munknown": 15.599680811081425,
+      "sigma_mean": 0.005446325521916151,
+      "sigma_median": 0.003411422949284315,
+      "eps_ratio": 0.08857496700284638
+    },
+    {
+      "image": "px_tulle_donna_10544082",
+      "band_px": 4,
+      "n_unknown": 932397,
+      "total_window_px": 10629632,
+      "cf_s": 38.922940499993274,
+      "s_per_munknown": 41.74502974590574,
+      "sigma_mean": 0.012096923775970936,
+      "sigma_median": 0.010620818473398685,
+      "eps_ratio": 0.0027981643012579406
+    },
+    {
+      "image": "px_vetro_calice_7597560",
+      "band_px": 4,
+      "n_unknown": 1130008,
+      "total_window_px": 3822538,
+      "cf_s": 29.75938549998682,
+      "s_per_munknown": 26.33555293412686,
+      "sigma_mean": 0.009972549974918365,
+      "sigma_median": 0.0040461597964167595,
+      "eps_ratio": 0.13538311233194808
+    }
+  ]
+}

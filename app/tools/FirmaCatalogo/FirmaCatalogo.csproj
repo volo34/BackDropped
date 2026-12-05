@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Firma del catalogo dei modelli (Fase 2e): genera la coppia di chiavi e firma catalogo.json.
+       La chiave privata resta fuori dal repository (%USERPROFILE%\.removebg\). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\BackDropped.Core\BackDropped.Core.csproj" />
+  </ItemGroup>
+
+</Project>

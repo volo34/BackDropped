@@ -1,0 +1,10 @@
+{
+  "commento": "Visual C++ Redistributable x64: prerequisito, non piu' ridistribuito (Fase 5b). Il Setup lo cerca nel registro (HKLM\\SOFTWARE\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64, Installed = 1 e versione >= versione_minima, la minima che chiedono le ruote del motore) e, se manca o e' piu' vecchio, scarica vc_redist.x64.exe dall'URL con versione qui sotto (e' dove portava https://aka.ms/vs/18/release/vc_redist.x64.exe il 2026-12-01), lo verifica con lo sha256 e lo installa con /install /quiet /norestart chiedendo il permesso di amministratore. costruisci-setup.ps1 riscarica il file (in build\\out\\scaricati), ricontrolla sha256 e firma Microsoft e passa tutto al Setup. prepara-runtime.ps1 e costruisci-setup.ps1 si fermano se nel pacchetto c'e' una DLL che corrisponde a nomi_dll, tranne eccezione_ruote dentro una cartella <ruota>.libs (le copie con nome cambiato da delvewheel che numpy e llvmlite caricano per quel nome). Per aggiornare: nuovo URL con versione, sha256, versione e dimensione_mb insieme; versione_minima solo se le ruote ne chiedono una piu' alta.",
+  "versione": "14.52.37029.0",
+  "versione_minima": "14.44.0.0",
+  "url": "https://download.visualstudio.microsoft.com/download/pr/78d061c5-9ef3-42ab-98ed-3309d1095dc4/9C02C9ED120F671B900E6B9471D890E3B2414117A7E53F4AE2E855466FA2B7C9/VC_redist.x64.exe",
+  "sha256": "9c02c9ed120f671b900e6b9471d890e3b2414117a7e53f4ae2e855466fa2b7c9",
+  "dimensione_mb": 18,
+  "nomi_dll": "^(vcruntime140(_\\d+)?|msvcp140(_[a-z0-9_]+)?|vcomp140|concrt140|vccorlib140|mfc140[a-z]*|vcamp140|ucrtbase|api-ms-win-crt-[a-z0-9-]+)(-[0-9a-f]{32})?\\.dll$",
+  "eccezione_ruote": "^msvcp140-[0-9a-f]{32}\\.dll$"
+}

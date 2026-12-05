@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="BackDropped.Core.Tests/BackDropped.Core.Tests.csproj" />
+  <Project Path="BackDropped.Core/BackDropped.Core.csproj" />
+  <Project Path="BackDropped.ShellExtension.FakeApp/BackDropped.ShellExtension.FakeApp.csproj" />
+  <Project Path="BackDropped.ShellExtension.Tests/BackDropped.ShellExtension.Tests.csproj" />
+  <Project Path="BackDropped.ShellExtension/BackDropped.ShellExtension.csproj" />
+  <Project Path="tools/FirmaCatalogo/FirmaCatalogo.csproj" />
+  <Project Path="BackDropped/BackDropped.csproj">
+    <Platform Project="x64" />
+  </Project>
+</Solution>

@@ -1,0 +1,215 @@
+{
+  "machine": {
+    "hostname": "PC A",
+    "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "cpu_cores": 6,
+    "cpu_threads": 12,
+    "ram_gb": 31.8,
+    "os": "Windows 10.0.26200",
+    "python": "3.12.10",
+    "device": "cpu",
+    "dtype": "fp32",
+    "device_reason": "forzato da --device",
+    "torch": "2.13.0+cpu"
+  },
+  "config": {
+    "models_requested": [
+      "birefnet_dynamic"
+    ],
+    "refine_methods": [
+      "none"
+    ],
+    "fit": "stretch",
+    "fg_estimation": true,
+    "max_pixels": 0,
+    "n_images": 3,
+    "gt_dir": "input_bigres\\_gt"
+  },
+  "unavailable": {},
+  "records": [
+    {
+      "metrics": {
+        "sad": 125.295,
+        "mse": 2.4979,
+        "mae": 0.00801,
+        "band_mae": 0.15124,
+        "grad": 34.964,
+        "conn": 130.802,
+        "iou": 0.9829
+      },
+      "model": "birefnet_dynamic",
+      "model_repo": "ZhengPeng7/BiRefNet_dynamic",
+      "model_license": "MIT",
+      "model_res": 1536,
+      "model_soft_alpha": false,
+      "image": "ppm_00_13179159164_1a4ae8d085_o",
+      "image_px": [
+        4843,
+        3229
+      ],
+      "image_mp": 15.64,
+      "image_capped": false,
+      "alpha_px": [
+        1536,
+        1536
+      ],
+      "refine": "none",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.04147,
+      "t_inference_s": 74.165,
+      "t_refine_s": 2.492,
+      "t_fg_s": 7.575,
+      "t_total_s": 84.231,
+      "t_refine_stages_s": {
+        "trimap": 2.3245,
+        "upscale": 0.0879,
+        "refine": 0.0407
+      },
+      "crops": [
+        [
+          480,
+          2080,
+          320,
+          320
+        ],
+        [
+          640,
+          2400,
+          320,
+          320
+        ],
+        [
+          320,
+          1760,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 8.1
+    },
+    {
+      "metrics": {
+        "sad": 41.656,
+        "mse": 0.6399,
+        "mae": 0.00174,
+        "band_mae": 0.08272,
+        "grad": 43.415,
+        "conn": 39.353,
+        "iou": 0.9912
+      },
+      "model": "birefnet_dynamic",
+      "model_repo": "ZhengPeng7/BiRefNet_dynamic",
+      "model_license": "MIT",
+      "model_res": 1536,
+      "model_soft_alpha": false,
+      "image": "ppm_04_27378578609_9fb95e6d18_o",
+      "image_px": [
+        4000,
+        6000
+      ],
+      "image_mp": 24.0,
+      "image_capped": false,
+      "alpha_px": [
+        1536,
+        1536
+      ],
+      "refine": "none",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.02662,
+      "t_inference_s": 73.254,
+      "t_refine_s": 1.373,
+      "t_fg_s": 8.132,
+      "t_total_s": 82.759,
+      "t_refine_stages_s": {
+        "trimap": 1.0675,
+        "upscale": 0.159,
+        "refine": 0.0839
+      },
+      "crops": [
+        [
+          1120,
+          800,
+          320,
+          320
+        ],
+        [
+          2400,
+          1120,
+          320,
+          320
+        ],
+        [
+          1760,
+          480,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 8.56
+    },
+    {
+      "metrics": {
+        "sad": 97.096,
+        "mse": 3.7057,
+        "mae": 0.00721,
+        "band_mae": 0.17096,
+        "grad": 108.863,
+        "conn": 96.935,
+        "iou": 0.9858
+      },
+      "model": "birefnet_dynamic",
+      "model_repo": "ZhengPeng7/BiRefNet_dynamic",
+      "model_license": "MIT",
+      "model_res": 1536,
+      "model_soft_alpha": false,
+      "image": "ppm_08_49020513826_d8fffe604d_o",
+      "image_px": [
+        3669,
+        3669
+      ],
+      "image_mp": 13.46,
+      "image_capped": false,
+      "alpha_px": [
+        1536,
+        1536
+      ],
+      "refine": "none",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.03669,
+      "t_inference_s": 71.208,
+      "t_refine_s": 3.227,
+      "t_fg_s": 3.466,
+      "t_total_s": 77.901,
+      "t_refine_stages_s": {
+        "trimap": 3.1181,
+        "upscale": 0.0527,
+        "refine": 0.0268
+      },
+      "crops": [
+        [
+          2560,
+          0,
+          320,
+          320
+        ],
+        [
+          1760,
+          0,
+          320,
+          320
+        ],
+        [
+          480,
+          2080,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 8.56
+    }
+  ],
+  "wall_clock_s": 282.3
+}

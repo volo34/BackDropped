@@ -1,0 +1,7 @@
+{
+  "commento": "Python embeddable del runtime (Fase 5). sha256 pubblicato da python.org in https://www.python.org/ftp/python/index-windows.json (indice del Python install manager, voce pythonembed-3.13-64). Cambiarlo = aggiornare anche PY_VERSION in genera_lock.py e i lock.",
+  "versione": "3.13.17",
+  "url": "https://www.python.org/ftp/python/3.13.17/python-3.13.17-embeddable-amd64.zip",
+  "sha256": "0ba1ee4bfcbdc3a559d27e2e9ce76d04a7839947a23f46375872c755c0d463b8",
+  "pth": "python313._pth"
+}

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "removebg"
+version = "0.1.0"
+description = "Rimozione dello sfondo offline su Windows, con qualita' da post-produzione"
+requires-python = ">=3.12"
+# Le dipendenze vere (torch con la build giusta per la macchina, onnxruntime nella
+# variante giusta, opencv-contrib e non opencv) le installa il venv di bakeoff/:
+# vedi STATO.md §4. Qui non si ripetono, per non far scegliere a pip una build sbagliata.
+dependencies = []
+
+[tool.setuptools]
+packages = ["removebg"]
+
+[tool.setuptools.package-data]
+removebg = ["catalogo.json"]

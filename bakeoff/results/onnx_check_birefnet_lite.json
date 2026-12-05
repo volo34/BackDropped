@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-09 19:32",
+  "photo": "ppm_00_13179159164_1a4ae8d085_o.png",
+  "results": [
+    {
+      "file": "birefnet_lite_fp16.onnx",
+      "provider": "CPUExecutionProvider",
+      "dml_device": null,
+      "vram_idle_mib": null,
+      "session_s": 31.61358629999995,
+      "active_providers": [
+        "CPUExecutionProvider"
+      ],
+      "vram_peak_mib": null,
+      "timings_s": [
+        7.920509799999991
+      ],
+      "precision": "fp16",
+      "alpha_max_abs_diff": 0.005878802121521587,
+      "alpha_mean_abs_diff": 1.0016350766361718e-05,
+      "alpha_mean_abs_diff_soft": 0.0004628888861128482,
+      "fg_frac_ref": 0.3457374572753906,
+      "fg_frac": 0.34572696685791016
+    }
+  ]
+}

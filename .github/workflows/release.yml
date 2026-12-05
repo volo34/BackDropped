@@ -1,0 +1,85 @@
+# Versione pubblicata: al push di un tag vX.Y.Z fa i controlli di ci.yml, prepara il runtime,
+# costruisce il Setup (Inno Setup) e apre una Release IN BOZZA con BackDropped-Setup-X.Y.Z.exe,
+# SHA256SUMS.txt e le note prese dalla sezione "## [X.Y.Z]" di CHANGELOG.md. La pubblicazione
+# vera resta a mano, dopo una prova.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  setup:
+    name: Setup e Release in bozza
+    needs: ci
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    # Il tag entra negli script solo come variabile d'ambiente, mai interpolato nel codice.
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Versione dal tag e note da CHANGELOG.md
+        id: versione
+        shell: pwsh
+        run: |
+          $tag = $env:TAG
+          if ($tag -notmatch '^v(\d+\.\d+\.\d+)$') { throw "Tag non valido: $tag (serve vX.Y.Z)" }
+          $v = $Matches[1]
+          $righe = Get-Content CHANGELOG.md -Encoding utf8
+          $i = [array]::FindIndex([string[]]$righe, [Predicate[string]]{ param($r) $r -match ('^## \[' + [regex]::Escape($v) + '\]') })
+          if ($i -lt 0) { throw "CHANGELOG.md non ha una sezione '## [$v]'" }
+          if ($righe[$i] -match 'non ancora rilasciata') { throw "In CHANGELOG.md la sezione $v e' ancora 'non ancora rilasciata': metti la data prima del tag" }
+          $note = @()
+          for ($j = $i + 1; $j -lt $righe.Count -and $righe[$j] -notmatch '^## '; $j++) { $note += $righe[$j] }
+          New-Item -ItemType Directory -Force -Path build/out | Out-Null
+          ($note -join "`n").Trim() | Set-Content build/out/note-release.md -Encoding utf8
+          "versione=$v" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            build/out/cache-pip
+            build/out/scaricati
+          key: runtime-${{ hashFiles('build/cpu-requirements.lock', 'build/python-embed.json', 'build/vc-redist.json', 'build/windows-app-runtime.json') }}
+
+      - name: Runtime (Python embeddable, librerie CPU con hash)
+        shell: powershell
+        run: .\build\prepara-runtime.ps1
+
+      # Versione e sha256 fissati in build\inno-setup.json; scrive ISCC_PATH in GITHUB_ENV.
+      - name: Inno Setup
+        shell: powershell
+        run: .\build\installa-inno-setup.ps1
+
+      - name: Setup
+        shell: powershell
+        env:
+          VERSIONE: ${{ steps.versione.outputs.versione }}
+        run: .\build\costruisci-setup.ps1 -Versione $env:VERSIONE
+
+      - name: Release in bozza
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSIONE: ${{ steps.versione.outputs.versione }}
+        run: |
+          $setup = Get-ChildItem build/out/setup -Filter "*-Setup-$env:VERSIONE.exe" | Select-Object -First 1
+          if (-not $setup) { throw "Setup non trovato in build/out/setup" }
+          $sha = (Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$sha  $($setup.Name)" | Set-Content build/out/setup/SHA256SUMS.txt -Encoding ascii
+          gh release create $env:TAG $setup.FullName build/out/setup/SHA256SUMS.txt `
+            --draft --verify-tag --title $env:TAG --notes-file build/out/note-release.md
+          if ($LASTEXITCODE -ne 0) { throw "gh release create non riuscito (exit $LASTEXITCODE)" }

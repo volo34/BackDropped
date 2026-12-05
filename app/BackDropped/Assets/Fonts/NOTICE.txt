@@ -1,0 +1,1 @@
+FluentSystemIcons-Regular.ttf: Fluent UI System Icons di Microsoft (https://github.com/microsoft/fluentui-system-icons), licenza MIT (FluentSystemIcons-LICENSE.txt). Usato per le icone della pagina Impostazioni e del menu del tasto destro.

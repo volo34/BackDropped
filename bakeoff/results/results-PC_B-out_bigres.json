@@ -1,0 +1,1136 @@
+{
+  "machine": {
+    "hostname": "PC B",
+    "cpu": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+    "cpu_cores": 4,
+    "cpu_threads": 8,
+    "ram_gb": 32.0,
+    "os": "Windows 10.0.19045",
+    "python": "3.14.2",
+    "device": "cuda",
+    "dtype": "fp16",
+    "device_reason": "NVIDIA GeForce RTX 2070, 8.0 GB, sm_75: CUDA fp16",
+    "torch": "2.13.0+cu126",
+    "gpu": "NVIDIA GeForce RTX 2070",
+    "gpu_vram_gb": 8.0,
+    "gpu_capability": "sm_75"
+  },
+  "config": {
+    "models_requested": [
+      "birefnet_matting",
+      "birefnet_hr_matting"
+    ],
+    "refine_methods": [
+      "none",
+      "guided",
+      "cf"
+    ],
+    "fit": "stretch",
+    "fg_estimation": true,
+    "max_pixels": 0,
+    "n_images": 3,
+    "gt_dir": "input_bigres\\_gt"
+  },
+  "unavailable": {},
+  "records": [
+    {
+      "metrics": {
+        "sad": 124.494,
+        "mse": 2.3042,
+        "mae": 0.00796,
+        "band_mae": 0.12679,
+        "grad": 32.53,
+        "conn": 124.31,
+        "iou": 0.9804
+      },
+      "model": "birefnet_matting",
+      "model_repo": "ZhengPeng7/BiRefNet-matting",
+      "model_license": "MIT",
+      "model_res": 1024,
+      "model_soft_alpha": true,
+      "image": "ppm_00_13179159164_1a4ae8d085_o",
+      "image_px": [
+        4843,
+        3229
+      ],
+      "image_mp": 15.64,
+      "image_capped": false,
+      "alpha_px": [
+        1024,
+        1024
+      ],
+      "refine": "none",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.0635,
+      "t_inference_s": 0.817,
+      "t_refine_s": 0.747,
+      "t_fg_s": 3.802,
+      "t_total_s": 5.366,
+      "t_refine_stages_s": {
+        "trimap": 0.6712,
+        "upscale": 0.0394,
+        "refine": 0.0192
+      },
+      "crops": [
+        [
+          480,
+          2080,
+          320,
+          320
+        ],
+        [
+          640,
+          2400,
+          320,
+          320
+        ],
+        [
+          320,
+          1760,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 3.24
+    },
+    {
+      "metrics": {
+        "sad": 125.584,
+        "mse": 2.2907,
+        "mae": 0.00803,
+        "band_mae": 0.12733,
+        "grad": 33.277,
+        "conn": 124.947,
+        "iou": 0.9805
+      },
+      "model": "birefnet_matting",
+      "model_repo": "ZhengPeng7/BiRefNet-matting",
+      "model_license": "MIT",
+      "model_res": 1024,
+      "model_soft_alpha": true,
+      "image": "ppm_00_13179159164_1a4ae8d085_o",
+      "image_px": [
+        4843,
+        3229
+      ],
+      "image_mp": 15.64,
+      "image_capped": false,
+      "alpha_px": [
+        1024,
+        1024
+      ],
+      "refine": "guided",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.0635,
+      "t_inference_s": 0.817,
+      "t_refine_s": 1.373,
+      "t_fg_s": 3.047,
+      "t_total_s": 5.238,
+      "t_refine_stages_s": {
+        "trimap": 0.6227,
+        "upscale": 0.0382,
+        "refine": 0.6909
+      },
+      "crops": [
+        [
+          480,
+          2080,
+          320,
+          320
+        ],
+        [
+          640,
+          2400,
+          320,
+          320
+        ],
+        [
+          320,
+          1760,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 3.53
+    },
+    {
+      "metrics": {
+        "sad": 104.096,
+        "mse": 1.7429,
+        "mae": 0.00666,
+        "band_mae": 0.1098,
+        "grad": 19.019,
+        "conn": 102.886,
+        "iou": 0.9847
+      },
+      "model": "birefnet_matting",
+      "model_repo": "ZhengPeng7/BiRefNet-matting",
+      "model_license": "MIT",
+      "model_res": 1024,
+      "model_soft_alpha": true,
+      "image": "ppm_00_13179159164_1a4ae8d085_o",
+      "image_px": [
+        4843,
+        3229
+      ],
+      "image_mp": 15.64,
+      "image_capped": false,
+      "alpha_px": [
+        1024,
+        1024
+      ],
+      "refine": "cf",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.0635,
+      "t_inference_s": 0.817,
+      "t_refine_s": 36.462,
+      "t_fg_s": 3.004,
+      "t_total_s": 40.283,
+      "t_refine_stages_s": {
+        "trimap": 0.6175,
+        "upscale": 0.0392,
+        "refine": 35.775
+      },
+      "crops": [
+        [
+          480,
+          2080,
+          320,
+          320
+        ],
+        [
+          640,
+          2400,
+          320,
+          320
+        ],
+        [
+          320,
+          1760,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 3.53
+    },
+    {
+      "metrics": {
+        "sad": 39.56,
+        "mse": 0.7189,
+        "mae": 0.00221,
+        "band_mae": 0.0838,
+        "grad": 38.739,
+        "conn": 34.955,
+        "iou": 0.9928
+      },
+      "model": "birefnet_matting",
+      "model_repo": "ZhengPeng7/BiRefNet-matting",
+      "model_license": "MIT",
+      "model_res": 1024,
+      "model_soft_alpha": true,
+      "image": "ppm_01_17012922300_f46d4cace9_o",
+      "image_px": [
+        3456,
+        5184
+      ],
+      "image_mp": 17.92,
+      "image_capped": false,
+      "alpha_px": [
+        1024,
+        1024
+      ],
+      "refine": "none",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.04624,
+      "t_inference_s": 0.59,
+      "t_refine_s": 0.571,
+      "t_fg_s": 3.371,
+      "t_total_s": 4.532,
+      "t_refine_stages_s": {
+        "trimap": 0.4846,
+        "upscale": 0.0435,
+        "refine": 0.0209
+      },
+      "crops": [
+        [
+          2080,
+          1760,
+          320,
+          320
+        ],
+        [
+          1920,
+          480,
+          320,
+          320
+        ],
+        [
+          1280,
+          1440,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 3.67
+    },
+    {
+      "metrics": {
+        "sad": 59.123,
+        "mse": 0.9438,
+        "mae": 0.0033,
+        "band_mae": 0.1294,
+        "grad": 62.599,
+        "conn": 53.167,
+        "iou": 0.9928
+      },
+      "model": "birefnet_matting",
+      "model_repo": "ZhengPeng7/BiRefNet-matting",
+      "model_license": "MIT",
+      "model_res": 1024,
+      "model_soft_alpha": true,
+      "image": "ppm_01_17012922300_f46d4cace9_o",
+      "image_px": [
+        3456,
+        5184
+      ],
+      "image_mp": 17.92,
+      "image_capped": false,
+      "alpha_px": [
+        1024,
+        1024
+      ],
+      "refine": "guided",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.04624,
+      "t_inference_s": 0.59,
+      "t_refine_s": 1.381,
+      "t_fg_s": 3.442,
+      "t_total_s": 5.413,
+      "t_refine_stages_s": {
+        "trimap": 0.4822,
+        "upscale": 0.0449,
+        "refine": 0.8295
+      },
+      "crops": [
+        [
+          2080,
+          1760,
+          320,
+          320
+        ],
+        [
+          1920,
+          480,
+          320,
+          320
+        ],
+        [
+          1280,
+          1440,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 3.82
+    },
+    {
+      "metrics": {
+        "sad": 67.741,
+        "mse": 1.1408,
+        "mae": 0.00378,
+        "band_mae": 0.13227,
+        "grad": 41.386,
+        "conn": 63.542,
+        "iou": 0.9908
+      },
+      "model": "birefnet_matting",
+      "model_repo": "ZhengPeng7/BiRefNet-matting",
+      "model_license": "MIT",
+      "model_res": 1024,
+      "model_soft_alpha": true,
+      "image": "ppm_01_17012922300_f46d4cace9_o",
+      "image_px": [
+        3456,
+        5184
+      ],
+      "image_mp": 17.92,
+      "image_capped": false,
+      "alpha_px": [
+        1024,
+        1024
+      ],
+      "refine": "cf",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.04624,
+      "t_inference_s": 0.59,
+      "t_refine_s": 20.738,
+      "t_fg_s": 3.362,
+      "t_total_s": 24.69,
+      "t_refine_stages_s": {
+        "trimap": 0.4875,
+        "upscale": 0.0474,
+        "refine": 20.1787
+      },
+      "crops": [
+        [
+          2080,
+          1760,
+          320,
+          320
+        ],
+        [
+          1920,
+          480,
+          320,
+          320
+        ],
+        [
+          1280,
+          1440,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 3.82
+    },
+    {
+      "metrics": {
+        "sad": 35.78,
+        "mse": 0.8498,
+        "mae": 0.00357,
+        "band_mae": 0.09648,
+        "grad": 14.146,
+        "conn": 33.653,
+        "iou": 0.9908
+      },
+      "model": "birefnet_matting",
+      "model_repo": "ZhengPeng7/BiRefNet-matting",
+      "model_license": "MIT",
+      "model_res": 1024,
+      "model_soft_alpha": true,
+      "image": "ppm_04_35463429630_eed47d744a_o",
+      "image_px": [
+        3872,
+        2592
+      ],
+      "image_mp": 10.04,
+      "image_capped": false,
+      "alpha_px": [
+        1024,
+        1024
+      ],
+      "refine": "none",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.04489,
+      "t_inference_s": 0.522,
+      "t_refine_s": 0.705,
+      "t_fg_s": 1.929,
+      "t_total_s": 3.156,
+      "t_refine_stages_s": {
+        "trimap": 0.654,
+        "upscale": 0.0259,
+        "refine": 0.0116
+      },
+      "crops": [
+        [
+          2080,
+          160,
+          320,
+          320
+        ],
+        [
+          3200,
+          160,
+          320,
+          320
+        ],
+        [
+          2880,
+          0,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 3.82
+    },
+    {
+      "metrics": {
+        "sad": 39.146,
+        "mse": 0.897,
+        "mae": 0.0039,
+        "band_mae": 0.10592,
+        "grad": 18.742,
+        "conn": 36.777,
+        "iou": 0.9909
+      },
+      "model": "birefnet_matting",
+      "model_repo": "ZhengPeng7/BiRefNet-matting",
+      "model_license": "MIT",
+      "model_res": 1024,
+      "model_soft_alpha": true,
+      "image": "ppm_04_35463429630_eed47d744a_o",
+      "image_px": [
+        3872,
+        2592
+      ],
+      "image_mp": 10.04,
+      "image_capped": false,
+      "alpha_px": [
+        1024,
+        1024
+      ],
+      "refine": "guided",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.04489,
+      "t_inference_s": 0.522,
+      "t_refine_s": 1.148,
+      "t_fg_s": 1.919,
+      "t_total_s": 3.588,
+      "t_refine_stages_s": {
+        "trimap": 0.661,
+        "upscale": 0.0328,
+        "refine": 0.4398
+      },
+      "crops": [
+        [
+          2080,
+          160,
+          320,
+          320
+        ],
+        [
+          3200,
+          160,
+          320,
+          320
+        ],
+        [
+          2880,
+          0,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 3.82
+    },
+    {
+      "metrics": {
+        "sad": 36.16,
+        "mse": 0.7616,
+        "mae": 0.0036,
+        "band_mae": 0.09829,
+        "grad": 14.656,
+        "conn": 32.794,
+        "iou": 0.9911
+      },
+      "model": "birefnet_matting",
+      "model_repo": "ZhengPeng7/BiRefNet-matting",
+      "model_license": "MIT",
+      "model_res": 1024,
+      "model_soft_alpha": true,
+      "image": "ppm_04_35463429630_eed47d744a_o",
+      "image_px": [
+        3872,
+        2592
+      ],
+      "image_mp": 10.04,
+      "image_capped": false,
+      "alpha_px": [
+        1024,
+        1024
+      ],
+      "refine": "cf",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.04489,
+      "t_inference_s": 0.522,
+      "t_refine_s": 12.166,
+      "t_fg_s": 1.934,
+      "t_total_s": 14.622,
+      "t_refine_stages_s": {
+        "trimap": 0.6526,
+        "upscale": 0.0254,
+        "refine": 11.4744
+      },
+      "crops": [
+        [
+          2080,
+          160,
+          320,
+          320
+        ],
+        [
+          3200,
+          160,
+          320,
+          320
+        ],
+        [
+          2880,
+          0,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 3.82
+    },
+    {
+      "metrics": {
+        "sad": 70.464,
+        "mse": 0.7752,
+        "mae": 0.00451,
+        "band_mae": 0.08656,
+        "grad": 23.894,
+        "conn": 61.305,
+        "iou": 0.9901
+      },
+      "model": "birefnet_hr_matting",
+      "model_repo": "ZhengPeng7/BiRefNet_HR-matting",
+      "model_license": "MIT",
+      "model_res": 2048,
+      "model_soft_alpha": true,
+      "image": "ppm_00_13179159164_1a4ae8d085_o",
+      "image_px": [
+        4843,
+        3229
+      ],
+      "image_mp": 15.64,
+      "image_capped": false,
+      "alpha_px": [
+        2048,
+        2048
+      ],
+      "refine": "none",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.049,
+      "t_inference_s": 1.28,
+      "t_refine_s": 0.128,
+      "t_fg_s": 2.992,
+      "t_total_s": 4.4,
+      "t_refine_stages_s": {
+        "trimap": 0.052,
+        "upscale": 0.0389,
+        "refine": 0.0183
+      },
+      "crops": [
+        [
+          480,
+          2080,
+          320,
+          320
+        ],
+        [
+          640,
+          2400,
+          320,
+          320
+        ],
+        [
+          320,
+          1760,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 4.06
+    },
+    {
+      "metrics": {
+        "sad": 71.661,
+        "mse": 0.7842,
+        "mae": 0.00458,
+        "band_mae": 0.08781,
+        "grad": 25.4,
+        "conn": 62.389,
+        "iou": 0.99
+      },
+      "model": "birefnet_hr_matting",
+      "model_repo": "ZhengPeng7/BiRefNet_HR-matting",
+      "model_license": "MIT",
+      "model_res": 2048,
+      "model_soft_alpha": true,
+      "image": "ppm_00_13179159164_1a4ae8d085_o",
+      "image_px": [
+        4843,
+        3229
+      ],
+      "image_mp": 15.64,
+      "image_capped": false,
+      "alpha_px": [
+        2048,
+        2048
+      ],
+      "refine": "guided",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.049,
+      "t_inference_s": 1.28,
+      "t_refine_s": 0.916,
+      "t_fg_s": 3.013,
+      "t_total_s": 5.209,
+      "t_refine_stages_s": {
+        "trimap": 0.0492,
+        "upscale": 0.0398,
+        "refine": 0.8059
+      },
+      "crops": [
+        [
+          480,
+          2080,
+          320,
+          320
+        ],
+        [
+          640,
+          2400,
+          320,
+          320
+        ],
+        [
+          320,
+          1760,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 4.22
+    },
+    {
+      "metrics": {
+        "sad": 90.253,
+        "mse": 1.2251,
+        "mae": 0.00577,
+        "band_mae": 0.11521,
+        "grad": 14.807,
+        "conn": 89.649,
+        "iou": 0.9832
+      },
+      "model": "birefnet_hr_matting",
+      "model_repo": "ZhengPeng7/BiRefNet_HR-matting",
+      "model_license": "MIT",
+      "model_res": 2048,
+      "model_soft_alpha": true,
+      "image": "ppm_00_13179159164_1a4ae8d085_o",
+      "image_px": [
+        4843,
+        3229
+      ],
+      "image_mp": 15.64,
+      "image_capped": false,
+      "alpha_px": [
+        2048,
+        2048
+      ],
+      "refine": "cf",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.049,
+      "t_inference_s": 1.28,
+      "t_refine_s": 27.876,
+      "t_fg_s": 3.042,
+      "t_total_s": 32.198,
+      "t_refine_stages_s": {
+        "trimap": 0.049,
+        "upscale": 0.0401,
+        "refine": 27.7656
+      },
+      "crops": [
+        [
+          480,
+          2080,
+          320,
+          320
+        ],
+        [
+          640,
+          2400,
+          320,
+          320
+        ],
+        [
+          320,
+          1760,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 4.22
+    },
+    {
+      "metrics": {
+        "sad": 29.548,
+        "mse": 0.4565,
+        "mae": 0.00165,
+        "band_mae": 0.06687,
+        "grad": 26.692,
+        "conn": 25.841,
+        "iou": 0.9946
+      },
+      "model": "birefnet_hr_matting",
+      "model_repo": "ZhengPeng7/BiRefNet_HR-matting",
+      "model_license": "MIT",
+      "model_res": 2048,
+      "model_soft_alpha": true,
+      "image": "ppm_01_17012922300_f46d4cace9_o",
+      "image_px": [
+        3456,
+        5184
+      ],
+      "image_mp": 17.92,
+      "image_capped": false,
+      "alpha_px": [
+        2048,
+        2048
+      ],
+      "refine": "none",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.02037,
+      "t_inference_s": 1.381,
+      "t_refine_s": 1.251,
+      "t_fg_s": 3.408,
+      "t_total_s": 6.04,
+      "t_refine_stages_s": {
+        "trimap": 1.1564,
+        "upscale": 0.0454,
+        "refine": 0.026
+      },
+      "crops": [
+        [
+          2080,
+          1760,
+          320,
+          320
+        ],
+        [
+          1920,
+          480,
+          320,
+          320
+        ],
+        [
+          1280,
+          1440,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 4.32
+    },
+    {
+      "metrics": {
+        "sad": 39.692,
+        "mse": 0.5737,
+        "mae": 0.00222,
+        "band_mae": 0.09144,
+        "grad": 42.953,
+        "conn": 35.935,
+        "iou": 0.9945
+      },
+      "model": "birefnet_hr_matting",
+      "model_repo": "ZhengPeng7/BiRefNet_HR-matting",
+      "model_license": "MIT",
+      "model_res": 2048,
+      "model_soft_alpha": true,
+      "image": "ppm_01_17012922300_f46d4cace9_o",
+      "image_px": [
+        3456,
+        5184
+      ],
+      "image_mp": 17.92,
+      "image_capped": false,
+      "alpha_px": [
+        2048,
+        2048
+      ],
+      "refine": "guided",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.02037,
+      "t_inference_s": 1.381,
+      "t_refine_s": 2.078,
+      "t_fg_s": 3.431,
+      "t_total_s": 6.889,
+      "t_refine_stages_s": {
+        "trimap": 1.1897,
+        "upscale": 0.0445,
+        "refine": 0.8196
+      },
+      "crops": [
+        [
+          2080,
+          1760,
+          320,
+          320
+        ],
+        [
+          1920,
+          480,
+          320,
+          320
+        ],
+        [
+          1280,
+          1440,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 4.47
+    },
+    {
+      "metrics": {
+        "sad": 40.252,
+        "mse": 0.6836,
+        "mae": 0.00225,
+        "band_mae": 0.0917,
+        "grad": 33.311,
+        "conn": 37.887,
+        "iou": 0.9932
+      },
+      "model": "birefnet_hr_matting",
+      "model_repo": "ZhengPeng7/BiRefNet_HR-matting",
+      "model_license": "MIT",
+      "model_res": 2048,
+      "model_soft_alpha": true,
+      "image": "ppm_01_17012922300_f46d4cace9_o",
+      "image_px": [
+        3456,
+        5184
+      ],
+      "image_mp": 17.92,
+      "image_capped": false,
+      "alpha_px": [
+        2048,
+        2048
+      ],
+      "refine": "cf",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.02037,
+      "t_inference_s": 1.381,
+      "t_refine_s": 6.554,
+      "t_fg_s": 3.384,
+      "t_total_s": 11.319,
+      "t_refine_stages_s": {
+        "trimap": 1.1869,
+        "upscale": 0.0445,
+        "refine": 5.2986
+      },
+      "crops": [
+        [
+          2080,
+          1760,
+          320,
+          320
+        ],
+        [
+          1920,
+          480,
+          320,
+          320
+        ],
+        [
+          1280,
+          1440,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 5.82
+    },
+    {
+      "metrics": {
+        "sad": 29.261,
+        "mse": 0.5788,
+        "mae": 0.00292,
+        "band_mae": 0.0788,
+        "grad": 11.046,
+        "conn": 24.962,
+        "iou": 0.9926
+      },
+      "model": "birefnet_hr_matting",
+      "model_repo": "ZhengPeng7/BiRefNet_HR-matting",
+      "model_license": "MIT",
+      "model_res": 2048,
+      "model_soft_alpha": true,
+      "image": "ppm_04_35463429630_eed47d744a_o",
+      "image_px": [
+        3872,
+        2592
+      ],
+      "image_mp": 10.04,
+      "image_capped": false,
+      "alpha_px": [
+        2048,
+        2048
+      ],
+      "refine": "none",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.03127,
+      "t_inference_s": 1.514,
+      "t_refine_s": 1.857,
+      "t_fg_s": 1.996,
+      "t_total_s": 5.366,
+      "t_refine_stages_s": {
+        "trimap": 1.8051,
+        "upscale": 0.0259,
+        "refine": 0.012
+      },
+      "crops": [
+        [
+          2080,
+          160,
+          320,
+          320
+        ],
+        [
+          3200,
+          160,
+          320,
+          320
+        ],
+        [
+          2880,
+          0,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 5.82
+    },
+    {
+      "metrics": {
+        "sad": 29.752,
+        "mse": 0.5865,
+        "mae": 0.00296,
+        "band_mae": 0.08016,
+        "grad": 11.919,
+        "conn": 25.38,
+        "iou": 0.9926
+      },
+      "model": "birefnet_hr_matting",
+      "model_repo": "ZhengPeng7/BiRefNet_HR-matting",
+      "model_license": "MIT",
+      "model_res": 2048,
+      "model_soft_alpha": true,
+      "image": "ppm_04_35463429630_eed47d744a_o",
+      "image_px": [
+        3872,
+        2592
+      ],
+      "image_mp": 10.04,
+      "image_capped": false,
+      "alpha_px": [
+        2048,
+        2048
+      ],
+      "refine": "guided",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.03127,
+      "t_inference_s": 1.514,
+      "t_refine_s": 2.334,
+      "t_fg_s": 1.926,
+      "t_total_s": 5.773,
+      "t_refine_stages_s": {
+        "trimap": 1.8221,
+        "upscale": 0.0256,
+        "refine": 0.4721
+      },
+      "crops": [
+        [
+          2080,
+          160,
+          320,
+          320
+        ],
+        [
+          3200,
+          160,
+          320,
+          320
+        ],
+        [
+          2880,
+          0,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 5.82
+    },
+    {
+      "metrics": {
+        "sad": 33.318,
+        "mse": 0.7182,
+        "mae": 0.00332,
+        "band_mae": 0.09147,
+        "grad": 13.58,
+        "conn": 30.758,
+        "iou": 0.992
+      },
+      "model": "birefnet_hr_matting",
+      "model_repo": "ZhengPeng7/BiRefNet_HR-matting",
+      "model_license": "MIT",
+      "model_res": 2048,
+      "model_soft_alpha": true,
+      "image": "ppm_04_35463429630_eed47d744a_o",
+      "image_px": [
+        3872,
+        2592
+      ],
+      "image_mp": 10.04,
+      "image_capped": false,
+      "alpha_px": [
+        2048,
+        2048
+      ],
+      "refine": "cf",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.03127,
+      "t_inference_s": 1.514,
+      "t_refine_s": 7.953,
+      "t_fg_s": 2.043,
+      "t_total_s": 11.51,
+      "t_refine_stages_s": {
+        "trimap": 1.7833,
+        "upscale": 0.0266,
+        "refine": 6.1275
+      },
+      "crops": [
+        [
+          2080,
+          160,
+          320,
+          320
+        ],
+        [
+          3200,
+          160,
+          320,
+          320
+        ],
+        [
+          2880,
+          0,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 5.82
+    }
+  ],
+  "wall_clock_s": 267.3
+}

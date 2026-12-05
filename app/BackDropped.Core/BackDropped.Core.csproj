@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- La chiave pubblica della firma del catalogo (Fase 2e) dentro la DLL: CatalogSignature.EmbeddedPublicKey. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\catalogo\chiave-pubblica.pem" LogicalName="chiave-pubblica.pem" />
+    <!-- URL con versione e sha256 dell'installer del Windows App Runtime (Fase 5c): lo stesso file
+         che usa il Setup, cosi' l'app che ripara il runtime mancante non ha una seconda fonte che
+         puo' divergere. RuntimeInstallerInfo.Current lo legge. -->
+    <EmbeddedResource Include="..\..\build\windows-app-runtime.json" LogicalName="windows-app-runtime.json" />
+  </ItemGroup>
+
+</Project>

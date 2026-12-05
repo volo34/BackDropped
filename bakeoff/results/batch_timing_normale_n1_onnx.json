@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-30 14:13",
+  "records": [
+    {
+      "preset": "normale",
+      "model": "birefnet_hr_matting",
+      "device": "cpu",
+      "backend": "onnx",
+      "backend_reason": "forzato da --backend",
+      "peak_private_gb": 15.96,
+      "hf_offline": true,
+      "n_files": 1,
+      "exit_code": 0,
+      "failed": [],
+      "wall_s": 80.12491339999997,
+      "startup_s": 15.667168900000433,
+      "model_load_s": 15.385,
+      "shutdown_s": 0.4163338999996995,
+      "files": [
+        {
+          "name": "ppm_00_13179159164_1a4ae8d085_o.png",
+          "seconds": 64.018,
+          "stages": {
+            "load": 0.445,
+            "inference": 57.812,
+            "refine": 0.246,
+            "foreground": 4.208,
+            "save": 1.291
+          }
+        }
+      ],
+      "rep": 0
+    }
+  ]
+}

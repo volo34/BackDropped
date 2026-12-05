@@ -1,0 +1,5 @@
+# Supporto scheda video NVIDIA (Fase 5): torch e torchvision CUDA 12.6, stessa versione
+# del runtime CPU. genera_lock.py scrive in gpu-requirements.lock solo cio' che manca o
+# cambia rispetto a cpu-requirements.lock.
+torch==2.13.0+cu126
+torchvision==0.28.0+cu126

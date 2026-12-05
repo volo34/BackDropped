@@ -1,0 +1,35 @@
+# Runtime CPU dell'installer (Fase 5): le dipendenze del motore (bakeoff/requirements.txt)
+# con le versioni del venv di sviluppo, per Python 3.13 x64. Da qui genera_lock.py scrive
+# cpu-requirements.lock (con hash). Cambiare una versione = rigenerare e rileggere il lock.
+
+# torch CPU dall'indice PyTorch (stessa versione del lock GPU, che porta la build cu126)
+torch==2.13.0+cpu
+torchvision==0.28.0+cpu
+# onnxruntime CPU puro (non -directml, non -gpu)
+onnxruntime==1.24.4
+
+# caricamento modelli
+transformers==5.14.1
+huggingface_hub==1.26.0
+timm==1.0.28
+einops==0.8.2
+safetensors==0.8.0
+kornia==0.8.3
+
+# immagini e raffinamento bordi (opencv-contrib, MAI opencv-python: cv2.ximgproc)
+numpy==2.4.4
+opencv-contrib-python==5.0.0.93
+pillow==12.2.0
+scipy==1.18.0
+scikit-image==0.26.0
+
+# alpha matting
+pymatting==1.1.15
+numba==0.66.0
+
+# metadati e misura risorse
+piexif==1.1.3
+psutil==7.2.2
+
+# pip nel runtime: serve all'app per installare il supporto NVIDIA (python -m pip)
+pip==26.3

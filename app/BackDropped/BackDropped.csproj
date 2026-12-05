@@ -1,0 +1,156 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>BackDropped</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <Platforms>x86;x64;ARM64</Platforms>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant())</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <!-- Unpackaged: la shell extension (Fase 3) lancia un .exe diretto e l'installer e' un Setup
+         di Inno Setup (Fase 5). Framework-dependent (Fase 5b): il Windows App SDK non viaggia con
+         l'app (componente Microsoft non libero); serve il Windows App Runtime installato sul PC, che
+         il Setup controlla e, se manca, scarica da Microsoft. Il bootstrap si fa a mano in
+         Program.Main (WindowsRuntimeBootstrap), non con l'inizializzazione automatica: cosi' i
+         comandi del Setup (menu, pulizia dati) funzionano anche senza runtime e, se manca, l'utente
+         vede un messaggio in italiano invece del dialogo inglese di Microsoft. -->
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
+    <WindowsAppSdkBootstrapInitialize>false</WindowsAppSdkBootstrapInitialize>
+    <!-- Microsoft.WindowsAppSDK.Release e .Runtime.Version: la versione minima chiesta al bootstrap. -->
+    <WindowsAppSdkIncludeVersionInfo>true</WindowsAppSdkIncludeVersionInfo>
+    <!-- Framework-dependent, il pacchetto Microsoft.WindowsAppSDK.Runtime importa due file che
+         servono solo alle app impacchettate MSIX: la dipendenza dal pacchetto framework nel
+         manifest (AppxPackageRegistration) e un controllo delle versioni dei componenti che si rompe
+         se la cartella dei pacchetti NuGet contiene un apostrofo (profilo «Nome D'Altro»: errore
+         MSB4186 in ComponentReference.targets). L'app non e' impacchettata e i componenti arrivano
+         tutti da un solo PackageReference con versione fissa: si spengono tutti e due (e' la stessa
+         proprieta' che imposta il Windows App SDK per le app self-contained). -->
+    <WindowsAppSDKFrameworkPackageReference>false</WindowsAppSDKFrameworkPackageReference>
+
+    <!-- Il nome che l'utente vede in Gestione attivita' e in "Apri con" (il file resta BackDropped.exe). -->
+    <!-- Il nome e l'Id stanno in AppIdentity (Core): un test tiene questi due uguali a quello. -->
+    <AssemblyTitle>BackDropped</AssemblyTitle>
+    <Product>BackDropped</Product>
+    <!-- Mostrata in Impostazioni > Informazioni e confrontata con l'ultima versione pubblicata.
+         La build delle versioni la imposta dal tag: dotnet publish -p:Version=X.Y.Z. -->
+    <Version>0.1.0</Version>
+
+    <!-- Main e' nostro (Program.cs): l'istanza singola va decisa prima che esista l'App XAML,
+         altrimenti un secondo lancio aprirebbe una finestra prima di passare la richiesta. -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\AppIcon.ico" />
+    <!-- Fluent UI System Icons (MIT): il font delle icone, con licenza e nota. -->
+    <Content Include="Assets\Fonts\*" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Il catalogo dei modelli incluso (Fase 2e): removebg\catalogo.json accanto all'exe, dove lo
+         cerca CatalogStore; lo scrive il motore nel repo. La chiave pubblica della firma sta nella DLL del Core. -->
+    <Content Include="..\..\removebg\catalogo.json" Link="removebg\catalogo.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Senza catalogo l'app partirebbe con «Nessun catalogo dei modelli»: meglio fermare la build. -->
+  <Target Name="CheckModelCatalog" BeforeTargets="Build">
+    <Error Condition="!Exists('..\..\removebg\catalogo.json')" Text="Manca removebg\catalogo.json: il catalogo dei modelli e' parte dell'app." />
+  </Target>
+
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+  <!-- Versioni fisse: con "*" ogni restore potrebbe portare un SDK diverso. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.2.251219" />
+  </ItemGroup>
+
+  <!-- Anche framework-dependent i pacchetti del Windows App SDK mettono accanto all'exe DLL native
+       di componenti che l'app non usa (Windows ML con onnxruntime e DirectML, WebView2, l'host dei
+       task in background): circa 45 MB di binari Microsoft non liberi. Si tolgono dalla build e dal
+       publish; build\costruisci-setup.ps1 si ferma se nel pacchetto ne compare uno (o una DLL del
+       runtime C++). Restano solo le proiezioni .NET (*.Projection.dll, Microsoft.WinUI.dll,
+       Microsoft.Windows.SDK.NET.dll, WinRT.Runtime.dll) e il bootstrapper
+       (Microsoft.WindowsAppRuntime.Bootstrap*.dll), che un'app framework-dependent deve avere. -->
+  <PropertyGroup>
+    <_RbMicrosoftNonUsati>;DirectML.dll;onnxruntime.dll;Microsoft.ML.OnnxRuntime.dll;Microsoft.Windows.AI.MachineLearning.dll;WebView2Loader.dll;Microsoft.Web.WebView2.Core.dll;Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll;</_RbMicrosoftNonUsati>
+  </PropertyGroup>
+  <Target Name="RbTogliMicrosoftNonUsatiDallaBuild" AfterTargets="ResolveAssemblyReferences;ResolvePackageAssets" BeforeTargets="CopyFilesToOutputDirectory">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" Condition="$(_RbMicrosoftNonUsati.Contains(';%(Filename)%(Extension);'))" />
+      <None Remove="@(None)" Condition="$(_RbMicrosoftNonUsati.Contains(';%(Filename)%(Extension);'))" />
+      <Content Remove="@(Content)" Condition="$(_RbMicrosoftNonUsati.Contains(';%(Filename)%(Extension);'))" />
+    </ItemGroup>
+  </Target>
+  <Target Name="RbTogliMicrosoftNonUsatiDalPublish" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="$(_RbMicrosoftNonUsati.Contains(';%(Filename)%(Extension);'))" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BackDropped.Core\BackDropped.Core.csproj" />
+  </ItemGroup>
+
+  <!-- L'estensione del menu (net48) si compila con l'app ma non e' un suo riferimento: le sue
+       DLL vanno in shell\ accanto all'exe, da dove la registrazione le copia (Fase 3). AnyCPU e
+       senza il RuntimeIdentifier dell'app: e' una libreria .NET Framework. -->
+  <ItemGroup>
+    <ProjectReference Include="..\BackDropped.ShellExtension\BackDropped.ShellExtension.csproj"
+                      ReferenceOutputAssembly="false"
+                      SkipGetTargetFrameworkProperties="true"
+                      SetTargetFramework="TargetFramework=net48"
+                      SetPlatform="Platform=AnyCPU"
+                      GlobalPropertiesToRemove="RuntimeIdentifier;SelfContained;WindowsAppSDKSelfContained" />
+  </ItemGroup>
+
+  <!-- Le DLL dell'estensione che vanno in shell\: un elenco, non *.dll. Con il jolly finivano
+       nell'app (e nel Setup) anche residui delle cartelle bin, per esempio una
+       RemoveBackground.ShellExtension.dll del nome vecchio. Una dipendenza nuova dell'estensione
+       va aggiunta qui; build\costruisci-setup.ps1 legge questo elenco e si ferma se app\shell\
+       del publish contiene altro. -->
+  <ItemGroup>
+    <RbShellDll Include="BackDropped.ShellExtension.dll;SharpShell.dll" />
+  </ItemGroup>
+
+  <!-- dotnet publish di un'app WinUI unpackaged non copia i file XAML compilati (*.xbf), le
+       risorse dell'app (BackDropped.pri) e Assets\: l'exe pubblicato muore all'avvio con
+       0xC000027B in Microsoft.UI.Xaml.dll. Ne' copia shell\ (review I1). Si prendono dalla
+       cartella di build, che publish ha appena aggiornato e con cui l'app funziona. -->
+  <Target Name="PublishWinUIAndShellFiles" AfterTargets="Publish">
+    <PropertyGroup>
+      <_RbOutFull>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(OutDir)'))</_RbOutFull>
+      <_RbPubFull>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(PublishDir)'))</_RbPubFull>
+    </PropertyGroup>
+    <ItemGroup>
+      <!-- Senza Exclude, con PublishDir dentro OutDir (publish\ predefinito) i .xbf gia' copiati nella
+           cartella di publish si ricopiano in publish\publish\... a ogni publish (N2). -->
+      <_RbXbf Include="$(_RbOutFull)**\*.xbf" Exclude="$(_RbPubFull)**" />
+      <_RbAssets Include="$(OutDir)Assets\**\*" />
+      <_RbShell Include="@(RbShellDll->'$(OutDir)shell\%(Identity)')" />
+      <_RbCatalog Include="$(OutDir)removebg\catalogo.json" Condition="Exists('$(OutDir)removebg\catalogo.json')" />
+    </ItemGroup>
+    <Error Condition="!Exists('$(OutDir)$(TargetName).pri') Or !Exists('$(OutDir)shell\BackDropped.ShellExtension.dll')"
+           Text="Build incompleta: mancano $(TargetName).pri o shell\BackDropped.ShellExtension.dll in $(OutDir)" />
+    <Copy SourceFiles="@(_RbXbf)" DestinationFiles="@(_RbXbf->'$(_RbPubFull)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(OutDir)$(TargetName).pri" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_RbAssets)" DestinationFiles="@(_RbAssets->'$(PublishDir)Assets\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_RbShell)" DestinationFolder="$(PublishDir)shell" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_RbCatalog)" DestinationFolder="$(PublishDir)removebg" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CopyShellExtension" AfterTargets="Build">
+    <ItemGroup>
+      <ShellExtensionFiles Include="@(RbShellDll->'..\BackDropped.ShellExtension\bin\$(Configuration)\net48\%(Identity)')" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(ShellExtensionFiles.Identity)')" Text="DLL dell'estensione non trovata: %(ShellExtensionFiles.Identity)" />
+    <Copy SourceFiles="@(ShellExtensionFiles)" DestinationFolder="$(OutDir)shell" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

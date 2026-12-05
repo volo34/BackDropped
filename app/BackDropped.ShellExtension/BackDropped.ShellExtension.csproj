@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Estensione del menu del tasto destro (Fase 3), come FileConverter: SharpShell su .NET
+       Framework 4.8, caricata dentro explorer.exe tramite mscoree.dll. Registrata per utente
+       dall'app (opzione register-shell-extension o interruttore nelle Impostazioni), mai da regasm. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>BackDropped.ShellExtension</RootNamespace>
+    <!-- AnyCPU, ma la registrazione e' solo nella vista a 64 bit del registro: per i processi a
+         32 bit HKCU\Software\Classes\CLSID e' rediretta (WOW64), quindi nei loro dialoghi di file
+         la voce non compare. Voluto: la Fase 3 e' per Esplora risorse, che e' a 64 bit. -->
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>BackDropped.ShellExtension.snk</AssemblyOriginatorKeyFile>
+    <!-- Ogni compilazione ha una versione diversa: dentro un explorer.exe che ha gia' caricato una
+         versione precedente, lo stesso nome+versione restituirebbe il vecchio assembly anche da
+         una copia nuova (contesto LoadFrom). Con la versione nuova si carica davvero la copia nuova.
+         Revisione = secondi del giorno / 2 (max 43199 < 65535): due build nello stesso minuto
+         non hanno piu' la stessa identita'. -->
+    <AssemblyVersion>1.0.$([System.DateTime]::UtcNow.ToString(yy))$([System.DateTime]::UtcNow.DayOfYear.ToString(000)).$([System.Math]::Floor($([MSBuild]::Divide($([System.DateTime]::UtcNow.TimeOfDay.TotalSeconds), 2))))</AssemblyVersion>
+    <FileVersion>$(AssemblyVersion)</FileVersion>
+    <Product>BackDropped</Product>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Net.Http" />
+  </ItemGroup>
+
+  <!-- L'harness COM sostituisce il percorso dell'app e il messaggio d'errore (stessa chiave). -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="BackDropped.ShellExtension.Tests" Key="00240000048000001401000006020000002400005253413100080000010001003d891ccf918a2a3581b2558e1d5fbd5434f04c5cca8aeef824ab3502df63f594520467bdb75c497009e75ebdf55b51c62c5cf8c75dd531ab4f338b38bc16018278fc5ba4cd6c4e4a983fbcb8383af91521bc8ca88696279f1b371be26c7033cf378553635fa8a4ede4a7bbcbea8f6ffbfa78ed78769228106fa28a9946fb6051142f6c9093fe796d8f5b2318be0e87f9ee4fbd2ee3e20817b8257c3b803121f7208236dc24c667671ac4739b06df60e2d13c2c51d5c774fbaf980b0044b91ab5c5d51f064d8477633e91ebfcca36c4badc01c4d7d0b4ad21d20fa59d79e4b82cd8141a4935b627024775a2502a9bd15dfce9eb784573402ca8e86f0c0e89cf97" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SharpShell" Version="2.7.2" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.ComponentModel.Composition" />
+  </ItemGroup>
+
+  <!-- Il font delle icone (Fluent UI System Icons, MIT) e' uno solo, quello dell'app: qui se ne copia
+       il .ttf in Fonts\ accanto alla DLL per le build e l'harness; installata, l'estensione lo prende da
+       Assets\Fonts\ nella cartella dell'app. -->
+  <ItemGroup>
+    <None Include="..\BackDropped\Assets\Fonts\FluentSystemIcons-Regular.ttf" Link="Fonts\FluentSystemIcons-Regular.ttf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- La logica pura sta nel Core (net10) dove la provano i test; qui si compila la stessa sorgente. -->
+  <ItemGroup>
+    <Compile Include="..\BackDropped.Core\ShellMenu.cs" Link="Core\ShellMenu.cs" />
+    <Compile Include="..\BackDropped.Core\ModelCatalog.cs" Link="Core\ModelCatalog.cs" />
+    <Compile Include="..\BackDropped.Core\AppIdentity.cs" Link="Core\AppIdentity.cs" />
+    <!-- La lingua dei testi (italiano se Windows e' in italiano, altrimenti inglese): la stessa dell'app. -->
+    <Compile Include="..\BackDropped.Core\Lang.cs" Link="Core\Lang.cs" />
+  </ItemGroup>
+
+</Project>

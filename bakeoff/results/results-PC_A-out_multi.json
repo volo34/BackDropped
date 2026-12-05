@@ -1,0 +1,85 @@
+{
+  "machine": {
+    "hostname": "PC A",
+    "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "cpu_cores": 6,
+    "cpu_threads": 12,
+    "ram_gb": 31.8,
+    "os": "Windows 10.0.26200",
+    "python": "3.12.10",
+    "device": "cpu",
+    "dtype": "fp32",
+    "device_reason": "CUDA non richiesta o non disponibile",
+    "torch": "2.13.0+cpu"
+  },
+  "config": {
+    "models_requested": [
+      "birefnet_matting"
+    ],
+    "refine_methods": [
+      "none"
+    ],
+    "fit": "stretch",
+    "fg_estimation": true,
+    "max_pixels": 3000000,
+    "n_images": 1,
+    "gt_dir": null
+  },
+  "unavailable": {},
+  "records": [
+    {
+      "metrics": null,
+      "model": "birefnet_matting",
+      "model_repo": "ZhengPeng7/BiRefNet-matting",
+      "model_license": "MIT",
+      "model_res": 1024,
+      "model_soft_alpha": true,
+      "image": "05_due_soggetti",
+      "image_px": [
+        2100,
+        1400
+      ],
+      "image_mp": 2.94,
+      "image_capped": false,
+      "alpha_px": [
+        1024,
+        1024
+      ],
+      "refine": "none",
+      "fg_estimation": true,
+      "fit": "stretch",
+      "band_fraction": 0.01611,
+      "t_inference_s": 27.438,
+      "t_refine_s": 1.133,
+      "t_fg_s": 3.118,
+      "t_total_s": 31.689,
+      "t_refine_stages_s": {
+        "trimap": 1.1099,
+        "upscale": 0.0151,
+        "refine": 0.0035
+      },
+      "crops": [
+        [
+          480,
+          960,
+          320,
+          320
+        ],
+        [
+          800,
+          960,
+          320,
+          320
+        ],
+        [
+          1280,
+          960,
+          320,
+          320
+        ]
+      ],
+      "peak_rss_gb": 4.1
+    }
+  ],
+  "wall_clock_s": 39.9
+}

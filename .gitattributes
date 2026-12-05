@@ -1,0 +1,5 @@
+# Il catalogo dei modelli e la sua firma vanno serviti byte per byte come sono stati firmati:
+# niente conversione dei fine riga (con core.autocrlf la copia di lavoro avrebbe CRLF, il blob LF,
+# e la firma fatta sulla copia di lavoro non varrebbe per il file servito da GitHub).
+removebg/catalogo.json -text
+removebg/catalogo.json.sig -text

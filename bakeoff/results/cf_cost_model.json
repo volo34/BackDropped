@@ -1,0 +1,223 @@
+{
+  "n_points": 16,
+  "models": [
+    {
+      "name": "a * incerti^p            (a=4.813e-06, p=1.10)",
+      "r2_log": 0.7785916415713344,
+      "worst_under": 0.31110563424548654,
+      "worst_over": 3.3922822506027535
+    },
+    {
+      "name": "a * area_finestre^p      (a=1.157e-06, p=1.03)",
+      "r2_log": 0.5523630586698024,
+      "worst_under": 0.21087933971476924,
+      "worst_over": 2.3856803401824083
+    },
+    {
+      "name": "a * incerti^p * area^q   (p=0.93, q=0.25)",
+      "r2_log": 0.7926404531178058,
+      "worst_under": 0.31744511948203785,
+      "worst_over": 3.149674472067176
+    },
+    {
+      "name": "a * incerti^p * finestre^q (p=1.03, q=0.08)",
+      "r2_log": 0.7809866981967769,
+      "worst_under": 0.3097816799049609,
+      "worst_over": 3.335289245425832
+    }
+  ],
+  "points": [
+    {
+      "image": "px_capelli_afro_18372354",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 24.0,
+      "n_unknown": 1522589,
+      "total_window_px": 22817216,
+      "n_tiles": 37,
+      "bbox_px": 22267672,
+      "cf_s": 36.79547949999687,
+      "source": "wild"
+    },
+    {
+      "image": "px_capelli_controluce_11417275",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 24.0,
+      "n_unknown": 3062281,
+      "total_window_px": 23591360,
+      "n_tiles": 38,
+      "bbox_px": 22532000,
+      "cf_s": 213.534461800009,
+      "source": "wild"
+    },
+    {
+      "image": "px_capelli_ricci_7389020",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 24.0,
+      "n_unknown": 1933193,
+      "total_window_px": 20631904,
+      "n_tiles": 32,
+      "bbox_px": 22214416,
+      "cf_s": 44.54860470001586,
+      "source": "wild"
+    },
+    {
+      "image": "px_mosso_capelli_18310972",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 10.668,
+      "n_unknown": 530798,
+      "total_window_px": 5627952,
+      "n_tiles": 9,
+      "bbox_px": 3475632,
+      "cf_s": 8.862307700008387,
+      "source": "wild"
+    },
+    {
+      "image": "px_mosso_studio_32836165",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 24.0,
+      "n_unknown": 639285,
+      "total_window_px": 10980736,
+      "n_tiles": 17,
+      "bbox_px": 10515989,
+      "cf_s": 10.586879700014833,
+      "source": "wild"
+    },
+    {
+      "image": "px_multi_abbraccio_29265244",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 13.5,
+      "n_unknown": 392387,
+      "total_window_px": 9982230,
+      "n_tiles": 1,
+      "bbox_px": 9982230,
+      "cf_s": 8.200847899977816,
+      "source": "wild"
+    },
+    {
+      "image": "px_multi_amici_8570885",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 10.668,
+      "n_unknown": 533611,
+      "total_window_px": 13029856,
+      "n_tiles": 25,
+      "bbox_px": 8961120,
+      "cf_s": 10.244143899995834,
+      "source": "wild"
+    },
+    {
+      "image": "px_multi_donne_5542884",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 10.668,
+      "n_unknown": 435886,
+      "total_window_px": 6854896,
+      "n_tiles": 11,
+      "bbox_px": 5783760,
+      "cf_s": 10.708030700014206,
+      "source": "wild"
+    },
+    {
+      "image": "px_pelo_fluffy_33934951",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 9.290304,
+      "n_unknown": 547472,
+      "total_window_px": 6919808,
+      "n_tiles": 13,
+      "bbox_px": 8138160,
+      "cf_s": 11.67291860000114,
+      "source": "wild"
+    },
+    {
+      "image": "px_pelo_retriever_4725932",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 10.664,
+      "n_unknown": 124842,
+      "total_window_px": 769342,
+      "n_tiles": 1,
+      "bbox_px": 769342,
+      "cf_s": 1.1622687999915797,
+      "source": "wild"
+    },
+    {
+      "image": "px_rete_bokeh_116021",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 9.004,
+      "n_unknown": 2624670,
+      "total_window_px": 14564704,
+      "n_tiles": 28,
+      "bbox_px": 9004000,
+      "cf_s": 16.525766800012207,
+      "source": "wild"
+    },
+    {
+      "image": "px_rete_dettaglio_683402",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 10.032,
+      "n_unknown": 1505956,
+      "total_window_px": 15888768,
+      "n_tiles": 28,
+      "bbox_px": 10032000,
+      "cf_s": 17.26223970000865,
+      "source": "wild"
+    },
+    {
+      "image": "px_rete_recinto_8236222",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 9.03808,
+      "n_unknown": 863915,
+      "total_window_px": 14068480,
+      "n_tiles": 24,
+      "bbox_px": 9038080,
+      "cf_s": 12.012380800006213,
+      "source": "wild"
+    },
+    {
+      "image": "px_tulle_closeup_8935893",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 10.668,
+      "n_unknown": 5967939,
+      "total_window_px": 16756544,
+      "n_tiles": 29,
+      "bbox_px": 10513314,
+      "cf_s": 93.09794350000448,
+      "source": "wild"
+    },
+    {
+      "image": "px_tulle_donna_10544082",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 24.0,
+      "n_unknown": 932397,
+      "total_window_px": 10629632,
+      "n_tiles": 19,
+      "bbox_px": 7901280,
+      "cf_s": 38.922940499993274,
+      "source": "wild"
+    },
+    {
+      "image": "px_vetro_calice_7597560",
+      "band_px": 4,
+      "model": "birefnet_matting",
+      "image_mp": 11.272,
+      "n_unknown": 1130008,
+      "total_window_px": 3822538,
+      "n_tiles": 7,
+      "bbox_px": 2349450,
+      "cf_s": 29.75938549998682,
+      "source": "wild"
+    }
+  ]
+}

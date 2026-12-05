@@ -1,0 +1,114 @@
+{
+  "image": "ppm_08_49020513826_d8fffe604d_o",
+  "model": "birefnet_hr_matting",
+  "image_px": [
+    3669,
+    3669
+  ],
+  "alpha_px": [
+    2048,
+    2048
+  ],
+  "scale": 1.79150390625,
+  "band_px_auto": 4,
+  "rows": [
+    {
+      "band_px": 0,
+      "label": "none",
+      "refine_s": 0.019687899999553338,
+      "band_fraction": 0.037810548122910854,
+      "band_mae": 0.11284,
+      "grad": 73.872,
+      "sad": 65.878,
+      "conn": 60.612
+    },
+    {
+      "band_px": 2,
+      "label": "cf band=2",
+      "refine_s": 14.675030800019158,
+      "band_fraction": 0.033493663922036974,
+      "n_unknown": 450877,
+      "band_mae": 0.11591,
+      "grad": 67.314,
+      "sad": 67.501,
+      "conn": 64.72
+    },
+    {
+      "band_px": 3,
+      "label": "cf band=3",
+      "refine_s": 11.711542099976214,
+      "band_fraction": 0.03551103768723404,
+      "n_unknown": 478034,
+      "band_mae": 0.11776,
+      "grad": 66.127,
+      "sad": 68.913,
+      "conn": 66.417
+    },
+    {
+      "band_px": 4,
+      "label": "cf band=4  <- automatico",
+      "refine_s": 13.48335799999768,
+      "band_fraction": 0.037810548122910854,
+      "n_unknown": 508989,
+      "band_mae": 0.11981,
+      "grad": 65.27,
+      "sad": 70.283,
+      "conn": 67.934
+    },
+    {
+      "band_px": 5,
+      "label": "cf band=5",
+      "refine_s": 11.862063600012334,
+      "band_fraction": 0.040112658554234536,
+      "n_unknown": 539979,
+      "band_mae": 0.12014,
+      "grad": 64.763,
+      "sad": 70.086,
+      "conn": 67.623
+    },
+    {
+      "band_px": 6,
+      "label": "cf band=6",
+      "refine_s": 11.438305599993328,
+      "band_fraction": 0.04240526043004968,
+      "n_unknown": 570841,
+      "band_mae": 0.12265,
+      "grad": 65.512,
+      "sad": 71.623,
+      "conn": 69.157
+    },
+    {
+      "band_px": 8,
+      "label": "cf band=8",
+      "refine_s": 14.293302699981723,
+      "band_fraction": 0.04878319832298795,
+      "n_unknown": 656698,
+      "band_mae": 0.13127,
+      "grad": 71.374,
+      "sad": 76.866,
+      "conn": 73.975
+    },
+    {
+      "band_px": 10,
+      "label": "cf band=10",
+      "refine_s": 16.28239730000496,
+      "band_fraction": 0.05635683707112422,
+      "n_unknown": 758651,
+      "band_mae": 0.13931,
+      "grad": 76.81,
+      "sad": 82.484,
+      "conn": 79.177
+    },
+    {
+      "band_px": 12,
+      "label": "cf band=12",
+      "refine_s": 20.55022820000886,
+      "band_fraction": 0.06357776783836584,
+      "n_unknown": 855856,
+      "band_mae": 0.14426,
+      "grad": 79.834,
+      "sad": 86.843,
+      "conn": 83.168
+    }
+  ]
+}

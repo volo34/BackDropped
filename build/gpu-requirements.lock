@@ -1,0 +1,12 @@
+# gpu-requirements.lock: GENERATO da build/genera_lock.py, non modificarlo a mano.
+# Fonte: build/requisiti-gpu.in (+ build/vincoli.txt). Python 3.13 x64 (cp313, win_amd64).
+# Installazione: python -m pip install --require-hashes --no-deps --only-binary=:all:
+#                --target <cartella> -r gpu-requirements.lock
+--index-url https://download.pytorch.org/whl/cu126
+
+torch==2.13.0+cu126 \
+    --hash=sha256:cb91b2f91d053bb91e413459a13ec8b036ff348d03e411e9c29988cc6edb7b32
+    # torch-2.13.0%2Bcu126-cp313-cp313-win_amd64.whl
+torchvision==0.28.0+cu126 \
+    --hash=sha256:58b88c01811cc6b975f93579b3a92feb49c1feba9a3587413535979c7b96de09
+    # torchvision-0.28.0%2Bcu126-cp313-cp313-win_amd64.whl

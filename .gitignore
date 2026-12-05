@@ -1,0 +1,71 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Pesi dei modelli — mai in git
+models/
+*.onnx
+*.safetensors
+*.pth
+*.pt
+*.bin
+*.ckpt
+
+# Foto di test dell'utente e output del bake-off (immagini: pesanti, non versionate)
+bakeoff/input/*
+!bakeoff/input/.gitkeep
+bakeoff/out/
+bakeoff/out_*/
+bakeoff/cache/
+# scene sintetiche e test set scaricati: rigenerabili
+bakeoff/input_synth/
+bakeoff/input_probe/
+bakeoff/input_dis*/
+bakeoff/input_aim*/
+bakeoff/input_ppm*/
+bakeoff/input_bigres/
+bakeoff/verify_models.log
+
+# NOTA: bakeoff/results/ NON e' ignorata — i results-<host>.json sono versionati
+# perche' servono a tarare i profili hardware con numeri veri.
+
+# .NET (fasi successive)
+bin/
+obj/
+*.user
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.vs/
+.idea/
+bakeoff/bakeoff_final.log
+
+# bundle ricevuti da altre macchine (le immagini sono pesanti)
+bakeoff/incoming/*/crops/
+
+# Chiavi private (firma del catalogo, Fase 2e): mai nel repository. Nel repo va solo
+# catalogo/chiave-pubblica.pem; la privata sta in %USERPROFILE%\.removebg\.
+*privat*.pem
+*private*.pem
+*.key
+*.pfx
+*.p12
+# appunti di lavoro locali degli agenti
+.superpowers/
+
+# Fase 5: runtime, ruote scaricate, app pubblicata e installer (pesanti, rigenerabili da build\)
+build/out/
+*.msi
+*.cab
+*.whl
+
+# file locali degli agenti (Claude Code, Paseo)
+.claude/
+.agents/
+skills-lock.json
+# log delle build (build\*.ps1)
+build/*.log
